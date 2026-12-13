@@ -1,0 +1,37 @@
+{
+  "steady_state": {
+    "max_abs_err_vs_bsm2_radau": 7.640879040593518e-07,
+    "max_rel_err_vs_bsm2_radau": 4.277933740404758e-05,
+    "max_abs_err_vs_bsm2_sdirk4": 7.640855876900332e-07,
+    "max_rel_err_vs_bsm2_sdirk4": 4.277933749195923e-05,
+    "max_backend_diff_200d": 2.3163693185779266e-12,
+    "ss_pH": 7.465537761316748,
+    "ss_vfa_tot_kg_cod_m3": 0.23828802274978228,
+    "ss_q_gas_atm_m3_d": 2955.703533706181,
+    "ss_q_ch4_stp_nm3_d": 1594.5652233375022,
+    "ss_y_ch4_dry": 0.6422069807566532,
+    "ss_S_nh3_kmol_m3": 0.00409092801608781,
+    "ss_cod_rel_residual": 2.5410949893917037e-16,
+    "time_200d_radau_ms": 283.5210830671713,
+    "time_200d_sdirk4_ms": 18.933958024717867
+  },
+  "dynamic_and_cod": {
+    "gold_radau_1e10_100d_ms": 9826.601292006671,
+    "sdirk4_100d_ms": 171.7600830597803,
+    "sdirk4_step_ms": 0.42940020764945075,
+    "speedup_sdirk4_vs_scipy_bdf": 8.912797954497028,
+    "speedup_sdirk4_vs_gold_radau": 57.21120482100936,
+    "max_instantaneous_cod_rel_err": 5.799789002844221e-16,
+    "integral_20d_shock_cod_closure_rel_err": 0.00011931330672352486
+  },
+  "stiff_stress": {
+    "stress_trials": 500,
+    "stress_failures": 0,
+    "stress_failure_rate": 0.0,
+    "stress_min_pH_reached": 7.1286023566784715,
+    "stress_max_vfa_reached": 2.472220118792989,
+    "deliberate_nan_caught": true,
+    "deliberate_negflow_caught": true,
+    "deliberate_maxsteps_caught": true
+  }
+}

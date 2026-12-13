@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adm1-gym"
+version = "0.1.0"
+description = "Open-source Gymnasium reinforcement learning and safe process control benchmark for the IWA Anaerobic Digestion Model No. 1 (BSM2-ADM1)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Mehmet Solak", email = "mehmetsolak@siirt.edu.tr"}
+]
+requires-python = ">=3.10"
+keywords = [
+    "anaerobic digestion",
+    "ADM1",
+    "BSM2",
+    "gymnasium",
+    "reinforcement learning",
+    "safe reinforcement learning",
+    "model predictive control",
+    "process control",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "gymnasium>=1.0",
+    "numba>=0.58",
+]
+
+[project.optional-dependencies]
+rl = [
+    "stable-baselines3>=2.3",
+    "torch>=2.1",
+]
+dev = [
+    "pytest>=8.0",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "pandas>=2.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/mehmetsolakedu/adm1-gym"
+Repository = "https://github.com/mehmetsolakedu/adm1-gym"
+Issues = "https://github.com/mehmetsolakedu/adm1-gym/issues"
+
+[tool.setuptools.packages.find]
+include = ["adm1_gym*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

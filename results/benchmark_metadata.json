@@ -1,0 +1,65 @@
+{
+  "package_version": "0.1.0",
+  "python_version": "3.11.16 (main, Aug 12 2026, 23:03:19) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "cpu_count": 14,
+  "max_workers": 10,
+  "scenarios": [
+    "ADM1-OLRShock-v0",
+    "ADM1-FlexBiogas-v0",
+    "ADM1-CoDigestionAmmonia-v0",
+    "ADM1-DelayedVFA-v0"
+  ],
+  "classical_controllers": [
+    "PI",
+    "MPC",
+    "NMPC-Oracle"
+  ],
+  "rl_algorithms": [
+    "PPO",
+    "SAC",
+    "TD3",
+    "PPO-Lag",
+    "SAC-Shield"
+  ],
+  "ablation_controllers": [
+    "SAC-Shield-Raw"
+  ],
+  "train_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "eval_id_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009
+  ],
+  "eval_ood_seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009
+  ],
+  "total_timesteps_per_rl_run": 48000,
+  "total_jobs": 112,
+  "total_wall_time_s": 1824.5536344159627,
+  "total_eval_steps": 585575,
+  "total_eval_solver_failures": 0,
+  "global_step_weighted_solver_failure_rate_pct": 0.0
+}

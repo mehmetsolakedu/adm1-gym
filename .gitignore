@@ -1,0 +1,26 @@
+# Python / build / caches
+__pycache__/
+*.py[cod]
+*.nbc
+*.nbi
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Unpublished manuscript drafts & internal audit/submission workspaces
+paper/
+paper_eldengecir/
+submission_iecr/
