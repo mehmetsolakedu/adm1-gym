@@ -1,0 +1,302 @@
+{
+  "package_version": "0.2.0",
+  "experiment": "ALL",
+  "preflight": false,
+  "shard_index": 2,
+  "num_shards": 8,
+  "splits": [
+    "eval_id",
+    "eval_ood",
+    "eval_ood_v15_final"
+  ],
+  "python_version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "platform": "Linux-6.6.164+-x86_64-with-glibc2.41",
+  "cpu_count": 16,
+  "max_workers": 14,
+  "n_jobs": 47,
+  "total_wall_time_s": 6578.3285722400005,
+  "jobs": [
+    {
+      "job": "E3:CoDigestionAmmonia-v0:NMPC-Oracle-H4-bc:eval_id",
+      "wall_s": 545.675255179,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:DelayedVFA-v0:NMPC-Oracle-v1-H4-bc:eval_ood",
+      "wall_s": 637.5488693340001,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:CoDigestionAmmonia-v0:MPC-v1",
+      "wall_s": 456.86073338100005,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:OLRShock-v0:NMPC-Oracle-H12-bc:eval_ood[0:5]",
+      "wall_s": 1414.014372196,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:FlexBiogas-v0:NMPC-Oracle-H12-bc:eval_ood_v15_final[20:25]",
+      "wall_s": 1428.110613067,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:FlexBiogas-v0:NMPC-Oracle-H12-bc:eval_id[0:5]",
+      "wall_s": 1453.566404343,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:CoDigestionAmmonia-v0:NMPC-Oracle-H12-bc:eval_ood_v15_final[10:15]",
+      "wall_s": 1836.685918252,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:OLRShock-v0:NMPC-Oracle-v1-H4-bc:eval_ood_v15_final",
+      "wall_s": 1978.8751928969998,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:OLRShock-v0:NMPC-Oracle-H12-lbfgsb:eval_ood[0:5]",
+      "wall_s": 2161.262629905,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:DelayedVFA-v0:NMPC-Oracle-H4-lbfgsb:eval_ood",
+      "wall_s": 1743.430559123,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:DelayedVFA-v0:NMPC-Oracle-H12-bc:eval_ood_v15_final[0:5]",
+      "wall_s": 2356.043533178,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:CoDigestionAmmonia-v0:NMPC-Oracle-H12-lbfgsb:eval_ood_v15_final[10:15]",
+      "wall_s": 2915.754438415,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:DelayedVFA-v0:NMPC-Oracle-H12-lbfgsb:eval_ood_v15_final[0:5]",
+      "wall_s": 3514.324232018,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:FlexBiogas-v0:SAC:s0",
+      "wall_s": 2136.608184656,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:FlexBiogas-v0:NMPC-Oracle-H12-lbfgsb:eval_ood_v15_final[20:25]",
+      "wall_s": 3774.257896446,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E3:FlexBiogas-v0:NMPC-Oracle-H12-lbfgsb:eval_id[0:5]",
+      "wall_s": 3823.182864282,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:FlexBiogas-v0:SAC-Shield:s0",
+      "wall_s": 1814.5151548010003,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:OLRShock-v0:SAC:s2",
+      "wall_s": 2890.864706405,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:FlexBiogas-v0:SAC:s8",
+      "wall_s": 2606.7875016430003,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:SAC:s6",
+      "wall_s": 2689.815857927,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:DelayedVFA-v0:SAC:s4",
+      "wall_s": 2612.6443894469994,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:OLRShock-v0:PPO:s4",
+      "wall_s": 586.013892642,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:FlexBiogas-v0:PPO:s2",
+      "wall_s": 787.4018677609997,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:DelayedVFA-v0:SAC-Shield:s4",
+      "wall_s": 1916.604987878,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:OLRShock-v0:SAC-Shield:s2",
+      "wall_s": 2926.1485812980004,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:PPO:s0",
+      "wall_s": 996.5146505890007,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:FlexBiogas-v0:SAC-Shield:s8",
+      "wall_s": 2753.017498971,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:OLRShock-v0:PPO-Lag:s4",
+      "wall_s": 518.2696823779997,
+      "raw_binary_viols": 4314,
+      "pid_counted_viols": 4811
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:PPO:s8",
+      "wall_s": 1020.2939295900005,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:SAC-Shield:s6",
+      "wall_s": 2913.3356074620006,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:DelayedVFA-v0:PPO:s6",
+      "wall_s": 834.0048073549997,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:PPO-Lag:s0",
+      "wall_s": 524.2623985130003,
+      "raw_binary_viols": 2272,
+      "pid_counted_viols": 2285
+    },
+    {
+      "job": "E3:OLRShock-v0:NMPC-Oracle-H4-lbfgsb:eval_ood_v15_final",
+      "wall_s": 5421.386173649,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:FlexBiogas-v0:PPO-Lag:s2",
+      "wall_s": 665.4259778060004,
+      "raw_binary_viols": 2277,
+      "pid_counted_viols": 2392
+    },
+    {
+      "job": "E1:FlexBiogas-v0:PPO-Lag-FixCost:s2",
+      "wall_s": 422.44110944600016,
+      "raw_binary_viols": 2483,
+      "pid_counted_viols": 2483
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:PPO-Lag:s8",
+      "wall_s": 742.1597298120005,
+      "raw_binary_viols": 754,
+      "pid_counted_viols": 783
+    },
+    {
+      "job": "E1:DelayedVFA-v0:PPO-Lag:s6",
+      "wall_s": 821.1667165050003,
+      "raw_binary_viols": 3546,
+      "pid_counted_viols": 4101
+    },
+    {
+      "job": "E2:DelayedVFA-v0:PPO-Lag-FS11:s4",
+      "wall_s": 511.19681356099954,
+      "raw_binary_viols": 2467,
+      "pid_counted_viols": 2699
+    },
+    {
+      "job": "E1:OLRShock-v0:PPO-Lag-FixCost:s4",
+      "wall_s": 829.7140486180006,
+      "raw_binary_viols": 3424,
+      "pid_counted_viols": 3424
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:PPO-Lag-FixCost:s0",
+      "wall_s": 750.8186841030001,
+      "raw_binary_viols": 2151,
+      "pid_counted_viols": 2151
+    },
+    {
+      "job": "E1:DelayedVFA-v0:PPO-Lag-FixCost:s6",
+      "wall_s": 733.6657189500002,
+      "raw_binary_viols": 3860,
+      "pid_counted_viols": 3860
+    },
+    {
+      "job": "E2:DelayedVFA-v0:RecurrentPPO:s6",
+      "wall_s": 2202.514189717,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E1:CoDigestionAmmonia-v0:PPO-Lag-FixCost:s8",
+      "wall_s": 812.3809291599991,
+      "raw_binary_viols": 783,
+      "pid_counted_viols": 783
+    },
+    {
+      "job": "E2:DelayedVFA-v0:PPO-Lag-FS20:s2",
+      "wall_s": 700.2853073440001,
+      "raw_binary_viols": 3359,
+      "pid_counted_viols": 3708
+    },
+    {
+      "job": "E2:DelayedVFA-v0:SAC-Shield-FS11:s2",
+      "wall_s": 2836.4015027989994,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E2:DelayedVFA-v0:SAC-Shield-FS20:s0",
+      "wall_s": 2832.209566908,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    },
+    {
+      "job": "E2:DelayedVFA-v0:SAC-Shield-FS20:s8",
+      "wall_s": 2800.1874157959996,
+      "raw_binary_viols": null,
+      "pid_counted_viols": null
+    }
+  ]
+}

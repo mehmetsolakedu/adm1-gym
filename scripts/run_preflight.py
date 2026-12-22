@@ -8,7 +8,12 @@ import numpy as np
 
 import adm1_gym  # noqa: F401
 from adm1_gym import EVAL_ID_SEEDS, EVAL_OOD_SEEDS, SCENARIO_REGISTRY
-from adm1_gym.controllers import build_classical_controller, evaluate_controller, train_rl_controller
+from adm1_gym.controllers import (
+    build_classical_controller,
+    evaluate_controller,
+    evaluate_privileged_controller,
+    train_rl_controller,
+)
 
 
 def main() -> None:
@@ -17,8 +22,9 @@ def main() -> None:
     for env_id in SCENARIO_REGISTRY:
         for ctrl_name in ("PI", "MPC", "NMPC-Oracle"):
             ctrl = build_classical_controller(env_id, ctrl_name)
-            r_id, _ = evaluate_controller(env_id, ctrl, "eval_id", (EVAL_ID_SEEDS[0],))
-            r_ood, _ = evaluate_controller(env_id, ctrl, "eval_ood", (EVAL_OOD_SEEDS[0],))
+            eval_fn = evaluate_privileged_controller if getattr(ctrl, "is_privileged", False) else evaluate_controller
+            r_id, _ = eval_fn(env_id, ctrl, "eval_id", (EVAL_ID_SEEDS[0],))
+            r_ood, _ = eval_fn(env_id, ctrl, "eval_ood", (EVAL_OOD_SEEDS[0],))
             m_id, m_ood = r_id[0], r_ood[0]
             print(
                 f"{env_id:26s} | {ctrl_name:11s} | "

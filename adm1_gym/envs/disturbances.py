@@ -14,16 +14,30 @@ import numpy as np
 
 from adm1_gym.model.params import BSM2_INFLUENT
 
-SplitName = Literal["train", "eval_id", "eval_ood"]
+SplitName = Literal["train", "eval_id", "eval_ood", "eval_ood_v15_final"]
+
+
+@dataclass(frozen=True)
+class SplitSpec:
+    """Explicit split registry preventing split_id collisions and hardcoded OOD checks."""
+
+    name: SplitName
+    split_id: int
+    is_ood: bool
+
 
 EVAL_ID_SEEDS: tuple[int, ...] = tuple(range(10000, 10010))
 EVAL_OOD_SEEDS: tuple[int, ...] = tuple(range(20000, 20010))
+EVAL_OOD_V15_FINAL_SEEDS: tuple[int, ...] = tuple(range(21100, 21130))
 
-SPLIT_IDS: dict[str, int] = {
-    "train": 1,
-    "eval_id": 2,
-    "eval_ood": 3,
+SPLIT_SPECS: dict[str, SplitSpec] = {
+    "train": SplitSpec(name="train", split_id=1, is_ood=False),
+    "eval_id": SplitSpec(name="eval_id", split_id=2, is_ood=False),
+    "eval_ood": SplitSpec(name="eval_ood", split_id=3, is_ood=True),
+    "eval_ood_v15_final": SplitSpec(name="eval_ood_v15_final", split_id=4, is_ood=True),
 }
+
+SPLIT_IDS: dict[str, int] = {name: spec.split_id for name, spec in SPLIT_SPECS.items()}
 
 SCENARIO_IDS: dict[str, int] = {
     "OLRShock-v0": 11,
@@ -113,7 +127,9 @@ def generate_disturbances(
     vfa_sample_mask = np.ones(T, dtype=bool)
     noise_scale = 1.0
 
-    is_ood = split == "eval_ood"
+    if split not in SPLIT_SPECS:
+        raise ValueError(f"Unknown split {split!r}; expected one of {tuple(SPLIT_SPECS)}")
+    is_ood = SPLIT_SPECS[split].is_ood
 
     if scenario in ("OLRShock-v0", "DelayedVFA-v0"):
         # Smooth diurnal + weekly background organic fluctuation
@@ -131,10 +147,10 @@ def generate_disturbances(
 
         # Stochastic acidic high-strength organic shock pulses
         if not is_ood:
-            # 2 shocks separated across 60 days: moderate-to-strong (1.10-1.40x calibrated shock)
+            # 2 shocks separated across 60 days: moderate-to-strong (1.10-1.42x calibrated shock)
             starts = sorted([int(rng.integers(24, 96)), int(rng.integers(128, 196))])
         else:
-            # OOD: back-to-back severe double shock + third late surge (1.45-1.75x) + deep alkalinity drop
+            # OOD: back-to-back severe double shock + third late surge (1.45-1.78x) + deep alkalinity drop
             s1 = int(rng.integers(28, 60))
             starts = [s1, s1 + int(rng.integers(28, 40)), int(rng.integers(150, 196))]
 

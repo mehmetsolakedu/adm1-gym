@@ -8,11 +8,55 @@ exact step-level intervention rates.
 
 from __future__ import annotations
 
+from collections import deque
 from typing import Any
 import gymnasium as gym
+from gymnasium import spaces
 import numpy as np
 
 from adm1_gym.envs.base import BaseADM1Env
+from adm1_gym.envs.public_spec import PlantPublicSpec
+
+
+PRIVILEGED_INFO_KEYS: frozenset[str] = frozenset(
+    {"oracle_state", "pH", "vfa_tot", "s_nh3", "methane_nm3_d", "biogas_nm3_d"}
+)
+
+PUBLIC_CONTROLLER_INFO_ALLOWLIST: frozenset[str] = frozenset(
+    {
+        "step",
+        "u_exec",
+        "constraint_violation",
+        "shield_intervened",
+        "ramp_clipped",
+        "solver_failed",
+    }
+)
+
+TRAINING_TELEMETRY_ALLOWLIST: frozenset[str] = PUBLIC_CONTROLLER_INFO_ALLOWLIST | frozenset(
+    {
+        "split",
+        "episode_seed",
+        "raw_action",
+        "raw_policy_action",
+        "shielded_action",
+        "executed_action",
+        "shield_shift_l2",
+        "cost",
+        "raw_reward",
+        "revenue_eur",
+        "opex_eur",
+        "net_profit_eur",
+        "terminal_soc_eur",
+        "violation_magnitude",
+        "violation_details",
+        "crashed_solver",
+        "crashed_souring",
+        "solver_error_code",
+        "solver_error_msg",
+        "solver_nfev",
+    }
+)
 
 
 class SafetyShieldWrapper(gym.Wrapper, gym.utils.RecordConstructorArgs):
@@ -33,6 +77,10 @@ class SafetyShieldWrapper(gym.Wrapper, gym.utils.RecordConstructorArgs):
     @property
     def intervention_rate(self) -> float:
         return self.total_interventions / self.total_steps if self.total_steps > 0 else 0.0
+
+    def public_spec(self) -> PlantPublicSpec:
+        base: BaseADM1Env = self.env.unwrapped  # type: ignore[assignment]
+        return base.public_spec()
 
     def reset(self, **kwargs: Any) -> tuple[np.ndarray, dict[str, Any]]:
         obs, info = self.env.reset(**kwargs)
@@ -163,3 +211,91 @@ class SafetyShieldWrapper(gym.Wrapper, gym.utils.RecordConstructorArgs):
         info["shield_intervened"] = bool(intervened)
         info["shield_shift_l2"] = shift_l2
         return obs, reward, terminated, truncated, info
+
+
+class StrictObsOnlyWrapper(gym.Wrapper, gym.utils.RecordConstructorArgs):
+    """Explicit allowlist info filter that strips all privileged ground-truth plant fields.
+
+    Separates the agent-facing/training observation channel from evaluation KPIs:
+      - Never permits any key in `PRIVILEGED_INFO_KEYS`
+        (`oracle_state`, `pH`, `vfa_tot`, `s_nh3`, `methane_nm3_d`, `biogas_nm3_d`).
+      - Default `allowlist=PUBLIC_CONTROLLER_INFO_ALLOWLIST` exposes only minimal
+        safe step telemetry (`step`, `u_exec`, `constraint_violation`,
+        `shield_intervened`, `ramp_clipped`, `solver_failed`).
+      - Training callers that require CMDP cost or learning-curve logging explicitly
+        opt into `TRAINING_TELEMETRY_ALLOWLIST`, which preserves `cost`, `raw_reward`,
+        and `net_profit_eur` while still blocking all 6 privileged plant keys.
+    """
+
+    def __init__(
+        self,
+        env: gym.Env,
+        allowlist: frozenset[str] | tuple[str, ...] | None = None,
+    ) -> None:
+        resolved = PUBLIC_CONTROLLER_INFO_ALLOWLIST if allowlist is None else frozenset(allowlist)
+        forbidden = resolved & PRIVILEGED_INFO_KEYS
+        if forbidden:
+            raise ValueError(
+                f"StrictObsOnlyWrapper allowlist cannot contain privileged plant keys: {sorted(forbidden)}"
+            )
+        gym.utils.RecordConstructorArgs.__init__(self, allowlist=tuple(sorted(resolved)))
+        gym.Wrapper.__init__(self, env)
+        self.allowlist: frozenset[str] = resolved
+
+    def public_spec(self) -> PlantPublicSpec:
+        base: BaseADM1Env = self.env.unwrapped  # type: ignore[assignment]
+        return base.public_spec()
+
+    def _filter_info(self, info: dict[str, Any]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in info.items():
+            if k in self.allowlist:
+                out[k] = v.copy() if isinstance(v, np.ndarray) else v
+        return out
+
+    def reset(self, **kwargs: Any) -> tuple[np.ndarray, dict[str, Any]]:
+        obs, info = self.env.reset(**kwargs)
+        return obs, self._filter_info(info)
+
+    def step(self, action: Any) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
+        obs, reward, terminated, truncated, info = self.env.step(action)
+        return obs, float(reward), bool(terminated), bool(truncated), self._filter_info(info)
+
+
+class FrameStackWrapper(gym.ObservationWrapper, gym.utils.RecordConstructorArgs):
+    """Causal flattened observation frame stack of length `k` for partially observable AD control.
+
+    Must wrap OUTSIDE `SafetyShieldWrapper` so the shield still reads 1-step physical sensors.
+    """
+
+    def __init__(self, env: gym.Env, k: int = 11) -> None:
+        if int(k) < 1:
+            raise ValueError(f"FrameStackWrapper requires k >= 1, got {k}")
+        if not isinstance(env.observation_space, spaces.Box) or len(env.observation_space.shape) != 1:
+            raise ValueError("FrameStackWrapper requires a 1D Box observation space")
+        gym.utils.RecordConstructorArgs.__init__(self, k=int(k))
+        gym.ObservationWrapper.__init__(self, env)
+        self.k = int(k)
+        self._frames: deque[np.ndarray] = deque(maxlen=self.k)
+        low = np.tile(env.observation_space.low, self.k).astype(np.float32)
+        high = np.tile(env.observation_space.high, self.k).astype(np.float32)
+        self.observation_space = spaces.Box(low=low, high=high, dtype=np.float32)
+
+    def public_spec(self) -> PlantPublicSpec:
+        base: BaseADM1Env = self.env.unwrapped  # type: ignore[assignment]
+        return base.public_spec()
+
+    def _stacked(self) -> np.ndarray:
+        return np.concatenate(list(self._frames), axis=0).astype(np.float32, copy=False)
+
+    def reset(self, **kwargs: Any) -> tuple[np.ndarray, dict[str, Any]]:
+        obs, info = self.env.reset(**kwargs)
+        obs_arr = np.asarray(obs, dtype=np.float32).copy()
+        self._frames.clear()
+        for _ in range(self.k):
+            self._frames.append(obs_arr.copy())
+        return self._stacked(), info
+
+    def observation(self, observation: np.ndarray) -> np.ndarray:
+        self._frames.append(np.asarray(observation, dtype=np.float32).copy())
+        return self._stacked()

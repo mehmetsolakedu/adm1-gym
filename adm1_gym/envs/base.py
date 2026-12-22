@@ -21,10 +21,12 @@ from adm1_gym.model import (
 from adm1_gym.envs.disturbances import (
     EpisodeDisturbances,
     SPLIT_IDS,
+    SPLIT_SPECS,
     SplitName,
     generate_disturbances,
     make_isolated_rng,
 )
+from adm1_gym.envs.public_spec import PlantPublicSpec
 
 # Physical energy conversion constants
 CH4_LHV_KWH_PER_NM3: float = 9.97   # Lower heating value of CH4 [kWh/Nm3]
@@ -78,8 +80,8 @@ class BaseADM1Env(gym.Env, ABC):
         reward_safety_weight: float = 1.0,
     ) -> None:
         super().__init__()
-        if split not in SPLIT_IDS:
-            raise ValueError(f"Unknown split {split!r}; expected one of {tuple(SPLIT_IDS)}")
+        if split not in SPLIT_SPECS:
+            raise ValueError(f"Unknown split {split!r}; expected one of {tuple(SPLIT_SPECS)}")
         self.split: SplitName = split
         self.dt: float = float(dt)
         self.episode_days: float = float(episode_days)
@@ -110,6 +112,10 @@ class BaseADM1Env(gym.Env, ABC):
         self._solver_failed_count: int = 0
 
     # --- Action scaling & ramp limiting ---
+
+    def public_spec(self) -> PlantPublicSpec:
+        """Return an immutable PlantPublicSpec containing zero privileged plant state."""
+        return PlantPublicSpec.from_env(self)
 
     def action_to_physical(self, action: np.ndarray) -> np.ndarray:
         a = np.clip(np.asarray(action, dtype=np.float64), -1.0, 1.0)

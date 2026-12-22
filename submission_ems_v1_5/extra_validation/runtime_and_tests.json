@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-20T13:20:43.378838+00:00",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python_version": "3.11.16",
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  },
+  "packages": {
+    "gymnasium": "1.4.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "numba": "0.68.1",
+    "stable_baselines3": "2.9.2",
+    "torch": "2.15.0",
+    "pandas": "3.1.2"
+  },
+  "pytest_returncode": 0,
+  "pytest_wall_time_s": 10.14,
+  "pytest_summary_line": "======================== 27 passed, 4 warnings in 9.52s ========================"
+}

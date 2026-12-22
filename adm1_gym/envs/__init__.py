@@ -4,17 +4,29 @@ from adm1_gym.envs.base import BaseADM1Env, CH4_KWH_ELEC_PER_NM3, get_bsm2_stead
 from adm1_gym.envs.disturbances import (
     EVAL_ID_SEEDS,
     EVAL_OOD_SEEDS,
+    EVAL_OOD_V15_FINAL_SEEDS,
     EpisodeDisturbances,
+    SPLIT_IDS,
+    SPLIT_SPECS,
     SplitName,
+    SplitSpec,
     generate_disturbances,
 )
+from adm1_gym.envs.public_spec import PlantPublicSpec
 from adm1_gym.envs.scenarios import (
     CoDigestionAmmoniaEnv,
     DelayedVFAEnv,
     FlexBiogasEnv,
     OLRShockEnv,
 )
-from adm1_gym.envs.wrappers import SafetyShieldWrapper
+from adm1_gym.envs.wrappers import (
+    FrameStackWrapper,
+    PRIVILEGED_INFO_KEYS,
+    PUBLIC_CONTROLLER_INFO_ALLOWLIST,
+    SafetyShieldWrapper,
+    StrictObsOnlyWrapper,
+    TRAINING_TELEMETRY_ALLOWLIST,
+)
 
 SCENARIO_REGISTRY: dict[str, type[BaseADM1Env]] = {
     "ADM1-OLRShock-v0": OLRShockEnv,
@@ -30,12 +42,22 @@ __all__ = [
     "DelayedVFAEnv",
     "EVAL_ID_SEEDS",
     "EVAL_OOD_SEEDS",
+    "EVAL_OOD_V15_FINAL_SEEDS",
     "EpisodeDisturbances",
     "FlexBiogasEnv",
+    "FrameStackWrapper",
     "OLRShockEnv",
+    "PRIVILEGED_INFO_KEYS",
+    "PUBLIC_CONTROLLER_INFO_ALLOWLIST",
+    "PlantPublicSpec",
     "SCENARIO_REGISTRY",
+    "SPLIT_IDS",
+    "SPLIT_SPECS",
     "SafetyShieldWrapper",
     "SplitName",
+    "SplitSpec",
+    "StrictObsOnlyWrapper",
+    "TRAINING_TELEMETRY_ALLOWLIST",
     "generate_disturbances",
     "get_bsm2_steady_state",
 ]

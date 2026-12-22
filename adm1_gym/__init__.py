@@ -8,14 +8,20 @@ from adm1_gym.envs import (
     DelayedVFAEnv,
     EVAL_ID_SEEDS,
     EVAL_OOD_SEEDS,
+    EVAL_OOD_V15_FINAL_SEEDS,
     FlexBiogasEnv,
+    FrameStackWrapper,
     OLRShockEnv,
+    PlantPublicSpec,
     SCENARIO_REGISTRY,
+    SPLIT_SPECS,
     SafetyShieldWrapper,
+    SplitSpec,
+    StrictObsOnlyWrapper,
 )
 from adm1_gym.model import ADM1Params, ADM1Solver
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def register_envs() -> None:
@@ -35,10 +41,16 @@ __all__ = [
     "DelayedVFAEnv",
     "EVAL_ID_SEEDS",
     "EVAL_OOD_SEEDS",
+    "EVAL_OOD_V15_FINAL_SEEDS",
     "FlexBiogasEnv",
+    "FrameStackWrapper",
     "OLRShockEnv",
+    "PlantPublicSpec",
     "SCENARIO_REGISTRY",
+    "SPLIT_SPECS",
     "SafetyShieldWrapper",
+    "SplitSpec",
+    "StrictObsOnlyWrapper",
     "__version__",
     "register_envs",
 ]

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "adm1-gym"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source Gymnasium reinforcement learning and safe process control benchmark for the IWA Anaerobic Digestion Model No. 1 (BSM2-ADM1)"
 readme = "README.md"
 license = {text = "MIT"}
@@ -43,6 +43,7 @@ dependencies = [
 [project.optional-dependencies]
 rl = [
     "stable-baselines3>=2.3",
+    "sb3-contrib>=2.3",
     "torch>=2.1",
 ]
 dev = [

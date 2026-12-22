@@ -35,7 +35,12 @@ import torch
 
 import adm1_gym
 from adm1_gym import EVAL_ID_SEEDS, EVAL_OOD_SEEDS, SCENARIO_REGISTRY
-from adm1_gym.controllers import build_classical_controller, evaluate_controller, train_rl_controller
+from adm1_gym.controllers import (
+    build_classical_controller,
+    evaluate_controller,
+    evaluate_privileged_controller,
+    train_rl_controller,
+)
 from adm1_gym.evaluation.metrics import aggregate_benchmark_table
 
 RL_ALGOS: tuple[str, ...] = ("PPO", "SAC", "TD3", "PPO-Lag", "SAC-Shield")
@@ -48,12 +53,20 @@ def _run_classical_job(env_id: str, ctrl_name: str) -> dict[str, Any]:
     torch.set_num_threads(1)
     t0 = time.perf_counter()
     ctrl = build_classical_controller(env_id, ctrl_name)
-    rows_id, traj_id = evaluate_controller(
-        env_id, ctrl, "eval_id", EVAL_ID_SEEDS, use_shield=False, record_first_trajectory=True
-    )
-    rows_ood, traj_ood = evaluate_controller(
-        env_id, ctrl, "eval_ood", EVAL_OOD_SEEDS, use_shield=False, record_first_trajectory=True
-    )
+    if getattr(ctrl, "is_privileged", False):
+        rows_id, traj_id = evaluate_privileged_controller(
+            env_id, ctrl, "eval_id", EVAL_ID_SEEDS, record_first_trajectory=True
+        )
+        rows_ood, traj_ood = evaluate_privileged_controller(
+            env_id, ctrl, "eval_ood", EVAL_OOD_SEEDS, record_first_trajectory=True
+        )
+    else:
+        rows_id, traj_id = evaluate_controller(
+            env_id, ctrl, "eval_id", EVAL_ID_SEEDS, use_shield=False, record_first_trajectory=True
+        )
+        rows_ood, traj_ood = evaluate_controller(
+            env_id, ctrl, "eval_ood", EVAL_OOD_SEEDS, use_shield=False, record_first_trajectory=True
+        )
     for r in rows_id + rows_ood:
         r["seed"] = 0
         r["train_wall_time_s"] = 0.0

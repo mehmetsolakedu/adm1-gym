@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use ADM1-Gym in your research, please cite this software."
+title: "ADM1-Gym: An Open-Source Gymnasium Benchmark Suite for Reinforcement Learning and Safe Process Control of Anaerobic Digestion"
+version: "0.2.0"
+date-released: "2026-12-22"
+license: MIT
+type: software
+authors:
+  - family-names: Solak
+    given-names: Mehmet
+    email: mehmetsolak@siirt.edu.tr
+    affiliation: "Department of Biosystems Engineering, Faculty of Agriculture, Siirt University, 56100 Siirt, Türkiye"
+    orcid: "https://orcid.org/0000-0002-0800-0334"
+repository-code: "https://github.com/mehmetsolakedu/adm1-gym"
+url: "https://github.com/mehmetsolakedu/adm1-gym"
+keywords:
+  - anaerobic digestion
+  - BSM2-ADM1
+  - gymnasium
+  - safe reinforcement learning
+  - model predictive control
+  - environmental modelling software
+  - process control benchmark
+# After connecting GitHub tag v0.2.0 to Zenodo, add:
+# doi: "10.5281/zenodo.XXXXXXX"

@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0.0",
+  "journal_profile": {
+    "target_journal": "Environmental Modelling & Software (Elsevier)",
+    "aesthetic_standard": "Nature / Science / Applied Energy Graphics Desk",
+    "single_col_mm": 88.0,
+    "double_col_mm": 180.0,
+    "single_col_in": 3.465,
+    "double_col_in": 7.087,
+    "min_raster_dpi": 300,
+    "target_raster_dpi": 450,
+    "graphical_abstract_mm": [180.0, 101.25]
+  },
+  "palette": {
+    "semantic": {
+      "primary_proposed": "#00806A",
+      "primary_proposed_tint": "#E4F4F0",
+      "baseline_1": "#D55E00",
+      "baseline_1_tint": "#FDF0E6",
+      "baseline_2": "#1D4E89",
+      "baseline_2_tint": "#E8F0F8",
+      "accent_secondary": "#7B4B94",
+      "accent_secondary_tint": "#F2ECF6",
+      "accent_amber": "#E6A817",
+      "accent_amber_tint": "#FEF7E3",
+      "warning_loss": "#B83B4B",
+      "warning_loss_tint": "#FCEEEF",
+      "safe_band": "#E6F4F0",
+      "safe_line": "#00806A",
+      "context_band": "#F5F2EB",
+      "surface_card": "#F8FAFC",
+      "surface_muted": "#F1F5F9",
+      "canvas_bg": "#FFFFFF",
+      "ink_primary": "#1A202C",
+      "ink_secondary": "#4A5568",
+      "ink_muted": "#718096",
+      "border_subtle": "#CBD5E1",
+      "grid_hairline": "#E2E8F0"
+    },
+    "splits": {
+      "train": "#64748B",
+      "eval_id": "#1D4E89",
+      "eval_ood": "#D55E00"
+    },
+    "controllers": {
+      "PI": {
+        "color": "#738092",
+        "tint": "#EDF0F4",
+        "marker": "s",
+        "linestyle": "--",
+        "linewidth": 1.35,
+        "label": "PI",
+        "group": "classical"
+      },
+      "MPC": {
+        "color": "#1D4E89",
+        "tint": "#E8F0F8",
+        "marker": "D",
+        "linestyle": "-.",
+        "linewidth": 1.45,
+        "label": "MPC",
+        "group": "classical"
+      },
+      "PPO": {
+        "color": "#E6A817",
+        "tint": "#FEF7E3",
+        "marker": "v",
+        "linestyle": "-",
+        "linewidth": 1.35,
+        "label": "PPO",
+        "group": "rl_unconstrained"
+      },
+      "SAC": {
+        "color": "#D55E00",
+        "tint": "#FDF0E6",
+        "marker": "^",
+        "linestyle": "-",
+        "linewidth": 1.45,
+        "label": "SAC",
+        "group": "rl_unconstrained"
+      },
+      "TD3": {
+        "color": "#A855A5",
+        "tint": "#F5ECF5",
+        "marker": "p",
+        "linestyle": "-",
+        "linewidth": 1.35,
+        "label": "TD3",
+        "group": "rl_unconstrained"
+      },
+      "PPO-Lag": {
+        "color": "#4DA6E0",
+        "tint": "#EBF5FC",
+        "marker": "P",
+        "linestyle": "-",
+        "linewidth": 1.55,
+        "label": "PPO-Lag",
+        "group": "safe_rl"
+      },
+      "SAC-Shield": {
+        "color": "#00806A",
+        "tint": "#E4F4F0",
+        "marker": "o",
+        "linestyle": "-",
+        "linewidth": 1.85,
+        "label": "SAC-Shield",
+        "group": "safe_rl"
+      },
+      "SAC-Shield-Raw": {
+        "color": "#8E2A3B",
+        "tint": "#F8E8EB",
+        "marker": "d",
+        "linestyle": "--",
+        "linewidth": 1.45,
+        "label": "SAC-Shield-Raw",
+        "group": "ablation"
+      },
+      "NMPC-Oracle": {
+        "color": "#1A202C",
+        "tint": "#EDF2F7",
+        "marker": "*",
+        "linestyle": ":",
+        "linewidth": 1.55,
+        "label": "NMPC-Oracle",
+        "group": "oracle"
+      }
+    },
+    "solver_backends": {
+      "numba_sdirk4": {
+        "color": "#00806A",
+        "marker": "o",
+        "label": "Numba SDIRK4(3)"
+      },
+      "scipy_bdf": {
+        "color": "#1D4E89",
+        "marker": "s",
+        "label": "SciPy BDF"
+      },
+      "scipy_radau": {
+        "color": "#E6A817",
+        "marker": "D",
+        "label": "SciPy Radau"
+      },
+      "scipy_lsoda": {
+        "color": "#A855A5",
+        "marker": "^",
+        "label": "SciPy LSODA"
+      }
+    },
+    "continuous_colormaps": {
+      "sequential_primary": "cividis",
+      "sequential_alt": "viridis",
+      "diverging_primary": "vik",
+      "scientific_uniform": ["viridis", "cividis", "batlow", "lipari", "vik", "roma"]
+    }
+  },
+  "typography": {
+    "font_family_css": "\"Arial\", \"Helvetica Neue\", \"DejaVu Sans\", sans-serif",
+    "font_family_mpl": ["Arial", "Helvetica Neue", "DejaVu Sans"],
+    "mathtext_fontset": "dejavusans",
+    "pdf_fonttype": 42,
+    "ps_fonttype": 42,
+    "sizes_pt": {
+      "panel_label": 10.5,
+      "panel_title": 8.8,
+      "axis_label": 8.4,
+      "tick_label": 7.4,
+      "legend_label": 7.5,
+      "direct_annotation": 7.3,
+      "micro_annotation_min": 6.9,
+      "hard_floor_pt": 6.8
+    },
+    "panel_label_style": {
+      "format": "bold_lowercase_no_parens",
+      "examples": ["a", "b", "c", "d"],
+      "weight": 700,
+      "color": "#1A202C"
+    }
+  },
+  "strokes_and_layout": {
+    "axis_spine_pt": 0.75,
+    "grid_hairline_pt": 0.5,
+    "grid_alpha": 0.65,
+    "threshold_line_pt": 1.0,
+    "seed_trace_pt": 0.7,
+    "seed_trace_alpha": 0.24,
+    "mean_trace_pt": 1.75,
+    "band_alpha": 0.16,
+    "marker_edge_pt": 0.55,
+    "marker_edge_color": "#FFFFFF",
+    "despine_top_right": true,
+    "legend_frameon": false,
+    "outer_margin_in": 0.08
+  }
+}

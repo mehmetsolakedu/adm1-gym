@@ -24,7 +24,7 @@ def test_pi_and_realistic_mpc_rollout(env_id: str) -> None:
         obs, _ = env.reset(seed=EVAL_ID_SEEDS[0])
         ctrl.reset()
         for _ in range(12):
-            act = ctrl.act(obs, env)
+            act = ctrl.act(obs, env.public_spec())
             assert act.shape == (2,)
             assert np.all(np.isfinite(act))
             obs, rew, term, trunc, info = env.step(act)
@@ -41,7 +41,7 @@ def test_nmpc_oracle_and_ppo_lag_smoke() -> None:
     obs, _ = env.reset(seed=EVAL_ID_SEEDS[0])
     oracle.reset()
     for _ in range(5):
-        act = oracle.act(obs, env)
+        act = oracle.act_privileged(obs, env)
         obs, rew, term, trunc, info = env.step(act)
         assert np.isfinite(rew) and not info["solver_failed"]
 

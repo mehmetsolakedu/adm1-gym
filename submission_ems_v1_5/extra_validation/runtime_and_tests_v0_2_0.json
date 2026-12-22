@@ -1,0 +1,98 @@
+{
+  "package_version": "0.2.0",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python_version": "3.11.15",
+  "cpu_count": 14,
+  "packages": {
+    "adm1-gym": "0.2.0",
+    "gymnasium": "1.4.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "numba": "0.68.1",
+    "stable-baselines3": "2.9.2",
+    "sb3-contrib": "2.9.2",
+    "torch": "2.16.0",
+    "pandas": "3.1.2",
+    "pytest": "9.2.0"
+  },
+  "pytest_summary": "======================= 38 passed, 5 warnings in 26.66s ========================",
+  "pytest_process_wall_s": 27.17,
+  "source_inventory": {
+    "adm1_gym_py_files": 22,
+    "tests_py_files": 4,
+    "total_py_files": 26,
+    "adm1_gym_loc": 6451,
+    "tests_loc": 658,
+    "total_loc": 7109,
+    "adm1_gym_bytes": 253095,
+    "tests_bytes": 28292,
+    "total_bytes": 281387,
+    "adm1_gym_kb_si": 253.1,
+    "tests_kb_si": 28.3,
+    "total_kb_si": 281.4,
+    "adm1_gym_kib": 247.2,
+    "tests_kib": 27.6,
+    "total_kib": 274.8,
+    "canonical_results_files": 8,
+    "canonical_results_v1_5_bytes": 16143500,
+    "canonical_results_v1_5_mb": 16.14,
+    "canonical_results_v1_5_mib": 15.4,
+    "canonical_results_manifest": [
+      {
+        "path": "results_v1_5/benchmark_episodes_v1_5.csv",
+        "bytes": 12981447,
+        "sha256": "633ca76b4d063c80eaae50be63e99cbf8efe41409b4d8f5b152ba237d468ead6"
+      },
+      {
+        "path": "results_v1_5/benchmark_summary_v1_5.csv",
+        "bytes": 562278,
+        "sha256": "fb36e78fbdbee48038e7e318762d403f70d8f4bdb3081f70f061dc7a89c2e142"
+      },
+      {
+        "path": "results_v1_5/benchmark_summary_v1_5.json",
+        "bytes": 1870383,
+        "sha256": "08f76cd91b9d599b177ea0816e71cb242d240360b2466b91f79a1a6719b91598"
+      },
+      {
+        "path": "results_v1_5/crossed_bootstrap_v1_5.json",
+        "bytes": 179615,
+        "sha256": "0272a6e8ac7a4996c4722e6f8249798188f96c61e5b96649c85270c4793271f0"
+      },
+      {
+        "path": "results_v1_5/learning_curves_v1_5.csv",
+        "bytes": 482095,
+        "sha256": "71b94e1359c02bd2a0756ce03843db4c6d42ad881985f797877367885f25823a"
+      },
+      {
+        "path": "results_v1_5/manuscript_verified_facts.json",
+        "bytes": 51798,
+        "sha256": "7dbd378d3ac38369e8015efacf0d0ad6d9336ab7e658b67ac5fd41c457ba66b5"
+      },
+      {
+        "path": "results_v1_5/flexbiogas_lp_ALL_shard0of8.json",
+        "bytes": 14807,
+        "sha256": "4d2bfe7e469cc4edbf9183d66b84f3178a74df297c8022d492bf02e16e2a404b"
+      },
+      {
+        "path": "results_v1_5/p09_conservation_ALL_shard0of8.json",
+        "bytes": 1077,
+        "sha256": "e131bc7791e9b44bc3a0b1562e040240f5bf99fe7e6f5e6477a7236e839392ab"
+      }
+    ]
+  },
+  "model_core_sha256": {
+    "adm1_gym/model/__init__.py": "1bbd9a40d921dd9484773f49d27574f0b4be57bed4d678e9c03e491510c61f5e",
+    "adm1_gym/model/adm1_ode.py": "3814da9dec85a5dcfe90dd54a1ad858eaf498509e384d14a6c059e8f319ce00a",
+    "adm1_gym/model/fast_ode.py": "41fceacf80d58521142fc651058c07cea38372cc13ccc075f70cf82438366165",
+    "adm1_gym/model/params.py": "1cb14035edd749a3fa60df716648e681a0f611b08967804d9e3cb9bee8f06b75",
+    "adm1_gym/model/solver.py": "d7f8eab180f42d2f156ed71e77632b9ba93085b9c713a3ef7ee6fd13a7b27061"
+  },
+  "executed_utc": "2026-12-21T21:58:43Z",
+  "pytest_command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMBA_NUM_THREADS=1 .venv/bin/python -m pytest -q",
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  }
+}

@@ -19,6 +19,9 @@ __all__ = [
     "RealisticMPCController",
     "build_classical_controller",
     "evaluate_controller",
+    "evaluate_privileged_controller",
+    "load_sb3_eval_controller",
+    "save_sb3_checkpoint",
     "train_rl_controller",
 ]
 
@@ -27,6 +30,9 @@ _LAZY_EXPORTS: dict[str, tuple[str, str]] = {
     "PPOLagrangianController": ("adm1_gym.controllers.safe_rl", "PPOLagrangianController"),
     "build_classical_controller": ("adm1_gym.controllers.rl_train", "build_classical_controller"),
     "evaluate_controller": ("adm1_gym.controllers.rl_train", "evaluate_controller"),
+    "evaluate_privileged_controller": ("adm1_gym.controllers.rl_train", "evaluate_privileged_controller"),
+    "load_sb3_eval_controller": ("adm1_gym.controllers.rl_train", "load_sb3_eval_controller"),
+    "save_sb3_checkpoint": ("adm1_gym.controllers.rl_train", "save_sb3_checkpoint"),
     "train_rl_controller": ("adm1_gym.controllers.rl_train", "train_rl_controller"),
 }
 

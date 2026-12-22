@@ -1,0 +1,488 @@
+{
+  "eval_id": {
+    "split": "eval_id",
+    "n_episodes": 10,
+    "mean_lp_profit_keur": 93.94698285998238,
+    "mean_replay_profit_keur": 93.94698279982471,
+    "max_abs_diff_keur": 8.077373786363751e-08,
+    "total_replay_viol_steps": 0,
+    "total_steps": 2400,
+    "replayed_viol_pct": 0.0,
+    "episodes": [
+      {
+        "split": "eval_id",
+        "episode_seed": 10000,
+        "lp_profit_eur": 84892.27460848054,
+        "replay_profit_eur": 84892.27453846847,
+        "abs_diff_keur": 7.0012072683312e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10001,
+        "lp_profit_eur": 97218.51920624319,
+        "replay_profit_eur": 97218.51916012968,
+        "abs_diff_keur": 4.6113505959510806e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10002,
+        "lp_profit_eur": 85498.45140729952,
+        "replay_profit_eur": 85498.45133203332,
+        "abs_diff_keur": 7.526620174758136e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10003,
+        "lp_profit_eur": 102086.26187358345,
+        "replay_profit_eur": 102086.26179726272,
+        "abs_diff_keur": 7.632073538843542e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10004,
+        "lp_profit_eur": 102966.98322413435,
+        "replay_profit_eur": 102966.98316628751,
+        "abs_diff_keur": 5.784684617538005e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10005,
+        "lp_profit_eur": 86435.56943909402,
+        "replay_profit_eur": 86435.56935832028,
+        "abs_diff_keur": 8.077373786363751e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10006,
+        "lp_profit_eur": 107478.24193591485,
+        "replay_profit_eur": 107478.2419219383,
+        "abs_diff_keur": 1.3976547052152455e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10007,
+        "lp_profit_eur": 96928.1389359173,
+        "replay_profit_eur": 96928.13887033392,
+        "abs_diff_keur": 6.558338645845651e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10008,
+        "lp_profit_eur": 89209.57484658067,
+        "replay_profit_eur": 89209.57478874776,
+        "abs_diff_keur": 5.7832905440591273e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_id",
+        "episode_seed": 10009,
+        "lp_profit_eur": 86755.81312257609,
+        "replay_profit_eur": 86755.81306472507,
+        "abs_diff_keur": 5.7851022575050595e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      }
+    ]
+  },
+  "eval_ood": {
+    "split": "eval_ood",
+    "n_episodes": 10,
+    "mean_lp_profit_keur": 89.35376601290908,
+    "mean_replay_profit_keur": 89.35376591503116,
+    "max_abs_diff_keur": 1.327345089521259e-07,
+    "total_replay_viol_steps": 0,
+    "total_steps": 2400,
+    "replayed_viol_pct": 0.0,
+    "episodes": [
+      {
+        "split": "eval_ood",
+        "episode_seed": 20000,
+        "lp_profit_eur": 103467.98354203999,
+        "replay_profit_eur": 103467.98341560496,
+        "abs_diff_keur": 1.264350285055116e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20001,
+        "lp_profit_eur": 75535.57268968057,
+        "replay_profit_eur": 75535.5725779611,
+        "abs_diff_keur": 1.1171947699040175e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20002,
+        "lp_profit_eur": 77532.16528894012,
+        "replay_profit_eur": 77532.16522420682,
+        "abs_diff_keur": 6.473329267464578e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20003,
+        "lp_profit_eur": 90099.15192788102,
+        "replay_profit_eur": 90099.15182911658,
+        "abs_diff_keur": 9.876443073153496e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20004,
+        "lp_profit_eur": 94998.84485085074,
+        "replay_profit_eur": 94998.84475526545,
+        "abs_diff_keur": 9.558528836350888e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20005,
+        "lp_profit_eur": 106326.6122153424,
+        "replay_profit_eur": 106326.61212512369,
+        "abs_diff_keur": 9.02187020983547e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20006,
+        "lp_profit_eur": 67376.43701522087,
+        "replay_profit_eur": 67376.43692842395,
+        "abs_diff_keur": 8.679692109581083e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20007,
+        "lp_profit_eur": 104117.66221586957,
+        "replay_profit_eur": 104117.66212964263,
+        "abs_diff_keur": 8.622693712823093e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20008,
+        "lp_profit_eur": 83291.24369294193,
+        "replay_profit_eur": 83291.24360737752,
+        "abs_diff_keur": 8.556441753171384e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood",
+        "episode_seed": 20009,
+        "lp_profit_eur": 90791.98669032351,
+        "replay_profit_eur": 90791.986557589,
+        "abs_diff_keur": 1.327345089521259e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      }
+    ]
+  },
+  "eval_ood_v15_final": {
+    "split": "eval_ood_v15_final",
+    "n_episodes": 30,
+    "mean_lp_profit_keur": 92.5392847153566,
+    "mean_replay_profit_keur": 92.53928461714419,
+    "max_abs_diff_keur": 1.7303986533079297e-07,
+    "total_replay_viol_steps": 0,
+    "total_steps": 7200,
+    "replayed_viol_pct": 0.0,
+    "episodes": [
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21100,
+        "lp_profit_eur": 97586.32652885388,
+        "replay_profit_eur": 97586.32647432313,
+        "abs_diff_keur": 5.453075573313981e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21101,
+        "lp_profit_eur": 95909.47331649328,
+        "replay_profit_eur": 95909.4732473032,
+        "abs_diff_keur": 6.919007864780724e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21102,
+        "lp_profit_eur": 65775.04568576047,
+        "replay_profit_eur": 65775.04551272061,
+        "abs_diff_keur": 1.7303986533079297e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21103,
+        "lp_profit_eur": 92645.318623741,
+        "replay_profit_eur": 92645.31856513259,
+        "abs_diff_keur": 5.8608406106941405e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21104,
+        "lp_profit_eur": 80874.03606943515,
+        "replay_profit_eur": 80874.03600975664,
+        "abs_diff_keur": 5.967851029708982e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21105,
+        "lp_profit_eur": 102489.41240491865,
+        "replay_profit_eur": 102489.41231638993,
+        "abs_diff_keur": 8.852871542330831e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21106,
+        "lp_profit_eur": 58155.74528968675,
+        "replay_profit_eur": 58155.7451235009,
+        "abs_diff_keur": 1.6618584777461365e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21107,
+        "lp_profit_eur": 102951.65192723085,
+        "replay_profit_eur": 102951.65188217678,
+        "abs_diff_keur": 4.5054068323224784e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21108,
+        "lp_profit_eur": 98050.46788246049,
+        "replay_profit_eur": 98050.46778495268,
+        "abs_diff_keur": 9.750781464390456e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21109,
+        "lp_profit_eur": 84010.49562929127,
+        "replay_profit_eur": 84010.49558604903,
+        "abs_diff_keur": 4.324223846197128e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21110,
+        "lp_profit_eur": 105536.4695280121,
+        "replay_profit_eur": 105536.46943873924,
+        "abs_diff_keur": 8.92728567123413e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21111,
+        "lp_profit_eur": 97923.24253529432,
+        "replay_profit_eur": 97923.24237157704,
+        "abs_diff_keur": 1.6371728270314635e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21112,
+        "lp_profit_eur": 82838.8096130522,
+        "replay_profit_eur": 82838.80951784272,
+        "abs_diff_keur": 9.520948515273631e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21113,
+        "lp_profit_eur": 89020.0620642411,
+        "replay_profit_eur": 89020.06194142887,
+        "abs_diff_keur": 1.2281222734600306e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21114,
+        "lp_profit_eur": 109741.01873542485,
+        "replay_profit_eur": 109741.0186591562,
+        "abs_diff_keur": 7.62686540838331e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21115,
+        "lp_profit_eur": 110325.57745746095,
+        "replay_profit_eur": 110325.57740114107,
+        "abs_diff_keur": 5.631988460663706e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21116,
+        "lp_profit_eur": 105197.46210313887,
+        "replay_profit_eur": 105197.46200787589,
+        "abs_diff_keur": 9.526297799311578e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21117,
+        "lp_profit_eur": 90937.38691603391,
+        "replay_profit_eur": 90937.3867439673,
+        "abs_diff_keur": 1.7206660413648932e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21118,
+        "lp_profit_eur": 91078.22220732977,
+        "replay_profit_eur": 91078.22207926984,
+        "abs_diff_keur": 1.280599390156567e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21119,
+        "lp_profit_eur": 90711.10506127393,
+        "replay_profit_eur": 90711.10495152722,
+        "abs_diff_keur": 1.0974671749863774e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21120,
+        "lp_profit_eur": 96681.36339745193,
+        "replay_profit_eur": 96681.36329979532,
+        "abs_diff_keur": 9.765660797711462e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21121,
+        "lp_profit_eur": 98505.96716381141,
+        "replay_profit_eur": 98505.96705353458,
+        "abs_diff_keur": 1.1027682921849191e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21122,
+        "lp_profit_eur": 105970.38346253058,
+        "replay_profit_eur": 105970.38339972388,
+        "abs_diff_keur": 6.280669185798615e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21123,
+        "lp_profit_eur": 75349.81933393855,
+        "replay_profit_eur": 75349.81925946179,
+        "abs_diff_keur": 7.447676034644246e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21124,
+        "lp_profit_eur": 110132.68844412427,
+        "replay_profit_eur": 110132.68837140205,
+        "abs_diff_keur": 7.272222137544304e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21125,
+        "lp_profit_eur": 91105.77711162486,
+        "replay_profit_eur": 91105.77698740008,
+        "abs_diff_keur": 1.2422478175722063e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21126,
+        "lp_profit_eur": 92842.77343917677,
+        "replay_profit_eur": 92842.77338282128,
+        "abs_diff_keur": 5.635549314320087e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21127,
+        "lp_profit_eur": 82666.40809628433,
+        "replay_profit_eur": 82666.40800454862,
+        "abs_diff_keur": 9.173571015708148e-08,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21128,
+        "lp_profit_eur": 87437.10192219394,
+        "replay_profit_eur": 87437.10176102025,
+        "abs_diff_keur": 1.6117368068080396e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      },
+      {
+        "split": "eval_ood_v15_final",
+        "episode_seed": 21129,
+        "lp_profit_eur": 83728.92951042771,
+        "replay_profit_eur": 83728.92937978735,
+        "abs_diff_keur": 1.3064035738352687e-07,
+        "replay_viol_steps": 0,
+        "steps": 240
+      }
+    ]
+  }
+}

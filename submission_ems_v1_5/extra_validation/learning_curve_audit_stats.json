@@ -1,0 +1,138 @@
+{
+  "criterion_95pct_final_mean_profit_persistent": {
+    "OLRShock-v0": {
+      "steps_to_95pct_persistent": {
+        "PPO": 40800.0,
+        "SAC": 24000.0,
+        "TD3": 43200.0,
+        "PPO-Lag": 48000.0,
+        "SAC-Shield": 9600.0
+      },
+      "ppo_over_sac_ratio": 1.7,
+      "ppolag_over_sacshield_ratio": 5.0
+    },
+    "FlexBiogas-v0": {
+      "steps_to_95pct_persistent": {
+        "PPO": 31200.0,
+        "SAC": 9600.0,
+        "TD3": 12000.0,
+        "PPO-Lag": 40800.0,
+        "SAC-Shield": 9600.0
+      },
+      "ppo_over_sac_ratio": 3.25,
+      "ppolag_over_sacshield_ratio": 4.25
+    },
+    "CoDigestionAmmonia-v0": {
+      "steps_to_95pct_persistent": {
+        "PPO": 31200.0,
+        "SAC": 7200.0,
+        "TD3": 4800.0,
+        "PPO-Lag": 26400.0,
+        "SAC-Shield": 7200.0
+      },
+      "ppo_over_sac_ratio": 4.333333333333333,
+      "ppolag_over_sacshield_ratio": 3.6666666666666665
+    },
+    "DelayedVFA-v0": {
+      "steps_to_95pct_persistent": {
+        "PPO": 40800.0,
+        "SAC": 19200.0,
+        "TD3": 45600.0,
+        "PPO-Lag": 38400.0,
+        "SAC-Shield": 9600.0
+      },
+      "ppo_over_sac_ratio": 2.125,
+      "ppolag_over_sacshield_ratio": 4.0
+    }
+  },
+  "start_vs_end_train_violation_pct": {
+    "OLRShock-v0": {
+      "PPO": {
+        "step_2400": 5.616666666666666,
+        "step_48000": 10.833333333333332
+      },
+      "SAC": {
+        "step_2400": 13.830887676770846,
+        "step_48000": 9.475000000000001
+      },
+      "TD3": {
+        "step_2400": 24.445272111049878,
+        "step_48000": 7.558333333333333
+      },
+      "PPO-Lag": {
+        "step_2400": 4.825,
+        "step_48000": 1.134848484848485
+      },
+      "SAC-Shield": {
+        "step_2400": 0.175,
+        "step_48000": 0.775
+      }
+    },
+    "FlexBiogas-v0": {
+      "PPO": {
+        "step_2400": 52.875,
+        "step_48000": 8.5
+      },
+      "SAC": {
+        "step_2400": 64.65,
+        "step_48000": 10.225
+      },
+      "TD3": {
+        "step_2400": 76.7,
+        "step_48000": 49.658333333333324
+      },
+      "PPO-Lag": {
+        "step_2400": 49.94166666666667,
+        "step_48000": 0.09166666666666667
+      },
+      "SAC-Shield": {
+        "step_2400": 6.0,
+        "step_48000": 0.875
+      }
+    },
+    "CoDigestionAmmonia-v0": {
+      "PPO": {
+        "step_2400": 20.64166666666667,
+        "step_48000": 5.616666666666666
+      },
+      "SAC": {
+        "step_2400": 22.741666666666667,
+        "step_48000": 24.400000000000002
+      },
+      "TD3": {
+        "step_2400": 37.936817548125646,
+        "step_48000": 19.683333333333334
+      },
+      "PPO-Lag": {
+        "step_2400": 14.141666666666666,
+        "step_48000": 0.0
+      },
+      "SAC-Shield": {
+        "step_2400": 5.25,
+        "step_48000": 0.0
+      }
+    },
+    "DelayedVFA-v0": {
+      "PPO": {
+        "step_2400": 5.291666666666667,
+        "step_48000": 9.15547798066595
+      },
+      "SAC": {
+        "step_2400": 13.203573709294096,
+        "step_48000": 2.3833333333333333
+      },
+      "TD3": {
+        "step_2400": 26.80756036312463,
+        "step_48000": 4.35
+      },
+      "PPO-Lag": {
+        "step_2400": 5.15,
+        "step_48000": 0.7333333333333334
+      },
+      "SAC-Shield": {
+        "step_2400": 0.06666666666666668,
+        "step_48000": 1.5583333333333331
+      }
+    }
+  }
+}
