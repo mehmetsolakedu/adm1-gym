@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use ADM1-Gym in your research, please cite this software."
-title: "ADM1-Gym: An Open-Source Compiled Stiff-ODE Simulator and Gymnasium Benchmark for Anaerobic Digestion Control"
-version: "0.3.0"
+title: "ADM1-Gym: A compiled stiff-ODE simulator and observation-isolated Gymnasium environment suite for anaerobic digestion control"
+version: "0.3.1"
 date-released: "2026-12-28"
 license: MIT
 type: software
@@ -13,7 +13,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-0800-0334"
 repository-code: "https://github.com/mehmetsolakedu/adm1-gym"
 url: "https://mehmetsolak.cc/adm1-gym/"
-doi: "10.5281/zenodo.25526397"
+doi: "10.5281/zenodo.25526396"
 keywords:
   - anaerobic digestion
   - BSM2-ADM1

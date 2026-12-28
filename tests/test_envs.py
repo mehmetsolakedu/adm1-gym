@@ -90,3 +90,25 @@ def test_flexbiogas_terminal_soc_settlement() -> None:
     assert "terminal_soc_eur" in last_info
     assert last_info["terminal_soc_eur"] != 0.0
 
+
+def test_env_atol_mode_and_nonfinite_action_guards() -> None:
+    # gym.make must forward atol_mode="component" directly to ADM1Solver
+    env = gym.make("ADM1-OLRShock-v0", split="eval_id", atol_mode="component").unwrapped
+    assert env.solver.atol_mode == "component"
+    env.reset(seed=EVAL_ID_SEEDS[0])
+
+    # Unshielded env explicitly terminates on NaN action without propagating NaN into u_exec
+    obs, rew, term, trunc, info = env.step(np.array([np.nan, 0.0], dtype=np.float32))
+    assert term is True and trunc is False
+    assert info["solver_failed"] is True and info["solver_error_code"] == -13
+    assert np.all(np.isfinite(info["u_exec"])) and np.all(np.isfinite(obs))
+
+    # SafetyShieldWrapper intercepts NaN policy actions and projects to a finite safe action
+    shielded = SafetyShieldWrapper(gym.make("ADM1-OLRShock-v0", split="eval_id").unwrapped)
+    shielded.reset(seed=EVAL_ID_SEEDS[0])
+    obs_s, rew_s, term_s, _, info_s = shielded.step(np.array([np.nan, 0.0], dtype=np.float32))
+    assert term_s is False and info_s["solver_failed"] is False
+    assert info_s["shield_intervened"] is True
+    assert np.all(np.isfinite(info_s["u_exec"])) and np.all(np.isfinite(obs_s))
+
+

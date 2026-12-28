@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import Any, Sequence
 import gymnasium as gym
 from gymnasium import spaces
 import numpy as np
@@ -11,6 +11,7 @@ import numpy as np
 from adm1_gym.model import (
     ADM1Params,
     ADM1Solver,
+    AtolMode,
     BackendName,
     BSM2_INFLUENT,
     BSM2_INITIAL_STATE,
@@ -74,10 +75,11 @@ class BaseADM1Env(gym.Env, ABC):
         episode_days: float = 60.0,
         backend: BackendName = "numba_sdirk4",
         rtol: float = 1.0e-6,
-        atol: float = 1.0e-8,
+        atol: float | Sequence[float] | np.ndarray | None = None,
         params: ADM1Params = DEFAULT_PARAMS,
         enable_noise: bool = True,
         reward_safety_weight: float = 1.0,
+        atol_mode: AtolMode = "scalar",
     ) -> None:
         super().__init__()
         if split not in SPLIT_SPECS:
@@ -90,7 +92,13 @@ class BaseADM1Env(gym.Env, ABC):
         self.enable_noise = bool(enable_noise)
         self.reward_safety_weight = float(reward_safety_weight)
 
-        self.solver = ADM1Solver(params=params, backend=backend, rtol=rtol, atol=atol)
+        self.solver = ADM1Solver(
+            params=params,
+            backend=backend,
+            rtol=rtol,
+            atol=atol,
+            atol_mode=atol_mode,
+        )
 
         # Subclass defines physical bounds and max ramps
         self.u_low: np.ndarray
@@ -216,7 +224,45 @@ class BaseADM1Env(gym.Env, ABC):
 
     def step(self, action: np.ndarray) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
         assert self._disturbances is not None, "Call reset() before step()"
-        raw_action = np.clip(np.asarray(action, dtype=np.float64), -1.0, 1.0)
+        raw_in = np.asarray(action, dtype=np.float64)
+        if raw_in.shape != self.action_space.shape:
+            raise ValueError(f"Expected action shape {self.action_space.shape}, got {raw_in.shape}")
+        if not np.all(np.isfinite(raw_in)):
+            self._solver_failed_count += 1
+            rem_steps = max(1, self.n_steps - self._step_idx)
+            fail_reward = -max(100.0, 6.0 * rem_steps)
+            obs = self._build_observation(self._obs_phys, self._step_idx)
+            info: dict[str, Any] = {
+                "step": self._step_idx + 1,
+                "solver_failed": True,
+                "crashed_solver": True,
+                "crashed_souring": False,
+                "solver_error_code": -13,
+                "solver_error_msg": "Non-finite action",
+                "solver_nfev": 0,
+                "raw_action": raw_in.astype(np.float32),
+                "executed_action": self.physical_to_action(self._u_prev),
+                "u_exec": self._u_prev.copy(),
+                "ramp_clipped": False,
+                "shield_intervened": False,
+                "constraint_violation": True,
+                "violation_magnitude": 10.0,
+                "cost": 1.0,
+                "raw_reward": float(fail_reward),
+                "violation_details": {"solver_failed": True, "non_finite_action": True},
+                "pH": float("nan"),
+                "vfa_tot": float("nan"),
+                "s_nh3": float("nan"),
+                "methane_nm3_d": 0.0,
+                "biogas_nm3_d": 0.0,
+                "revenue_eur": 0.0,
+                "opex_eur": 0.0,
+                "net_profit_eur": 0.0,
+                "oracle_state": self._state.copy(),
+            }
+            return obs, float(fail_reward), True, False, info
+
+        raw_action = np.clip(raw_in, -1.0, 1.0)
         u_target = self.action_to_physical(raw_action)
         u_exec, ramp_clipped = self.apply_ramp_limit(u_target)
 

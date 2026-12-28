@@ -1,11 +1,11 @@
 # ADM1-Gym
 
-**ADM1-Gym** (`v0.3.0`) is an open-source, Farama `Gymnasium`-compatible stiff-ODE simulator and safe process-control environment suite built on the IWA Anaerobic Digestion Model No. 1 (Rosen & Jeppsson, 2006 BSM2-ADM1 35-ODE formulation).
+**ADM1-Gym** (`v0.3.1`) is an open-source, Farama `Gymnasium`-compatible stiff-ODE simulator and safe process-control environment suite built on the IWA Anaerobic Digestion Model No. 1 (Rosen & Jeppsson, 2006 BSM2-ADM1 35-ODE formulation).
 
 - **Live In-Browser 35-ODE Simulator (ADM1-Gym Studio):** <https://mehmetsolak.cc/adm1-gym/>
 - **Documentation & Overview:** <https://mehmetsolak.cc/projeler/adm1-gym.html>
 - **Source & Releases:** <https://github.com/mehmetsolakedu/adm1-gym>
-- **Zenodo Archive:** <https://doi.org/10.5281/zenodo.25526397>
+- **Zenodo Concept Archive (all versions):** <https://doi.org/10.5281/zenodo.25526396>
 
 ## Key Features
 
@@ -66,7 +66,15 @@ for _ in range(240):
 pytest
 ```
 
-## Changelog (`v0.3.0`)
+## Changelog
+
+### `v0.3.1`
+
+- Forwarded `atol_mode` and vector `atol` through `BaseADM1Env` / `gym.make(..., atol_mode="component")`.
+- Added explicit fail-fast rejection of negative/non-finite `dt`, boolean tolerance/step arguments, and non-finite policy actions in `ADM1Solver`, `BaseADM1Env`, and `SafetyShieldWrapper`.
+- Made `pandas`-dependent validation runners in `adm1_gym.evaluation` lazy so core `pip install -e .` installations run `examples/softwarex_quickstart.py --no-plot --full-codig` without `.[dev]`, backed by a dedicated core-only CI job.
+
+### `v0.3.0`
 
 - Added component-scaled vector `atol` support (`atol_mode="component"`, explicit 35-element `atol` arrays, and `default_component_atol()`) across `numba_sdirk4` and SciPy backends.
 - Fixed unanchored surrogate pH prediction in `RealisticMPCController` on `CoDigestionAmmonia-v0` (`anchor_ph=True` by default, preserving `anchor_ph=False` for backward ablation).
@@ -79,10 +87,10 @@ Released under the [MIT License](LICENSE).
 ```bibtex
 @misc{solak2026adm1gym,
   author       = {Solak, Mehmet},
-  title        = {{ADM1-Gym}: An Open-Source Compiled Stiff-ODE Simulator and {Gymnasium} Benchmark for Anaerobic Digestion Control},
+  title        = {{ADM1-Gym}: A compiled stiff-ODE simulator and observation-isolated {Gymnasium} environment suite for anaerobic digestion control},
   year         = {2026},
-  version      = {0.3.0},
-  doi          = {10.5281/zenodo.25526397},
+  version      = {0.3.1},
+  doi          = {10.5281/zenodo.25526396},
   url          = {https://github.com/mehmetsolakedu/adm1-gym}
 }
 ```

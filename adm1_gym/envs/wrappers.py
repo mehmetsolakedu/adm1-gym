@@ -185,13 +185,22 @@ class SafetyShieldWrapper(gym.Wrapper, gym.utils.RecordConstructorArgs):
     def step(self, action: np.ndarray) -> tuple[np.ndarray, float, bool, bool, dict[str, Any]]:
         assert self._last_obs is not None, "Call reset() before step()"
         base: BaseADM1Env = self.env.unwrapped  # type: ignore[assignment]
-        raw_action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
+        raw_in = np.asarray(action, dtype=np.float32)
+        if raw_in.shape != base.action_space.shape:
+            raise ValueError(f"Expected action shape {base.action_space.shape}, got {raw_in.shape}")
+        has_nonfinite = not bool(np.all(np.isfinite(raw_in)))
+        if has_nonfinite:
+            fallback_act = base.physical_to_action(base._u_prev)
+            sanitized = np.where(np.isfinite(raw_in), raw_in, fallback_act).astype(np.float32)
+            raw_action = np.clip(sanitized, -1.0, 1.0)
+        else:
+            raw_action = np.clip(raw_in, -1.0, 1.0)
         u_raw = base.action_to_physical(raw_action)
         u_safe = self._project_physical(u_raw, self._last_obs)
         safe_action = base.physical_to_action(u_safe)
 
         shift_l2 = float(np.linalg.norm(safe_action - raw_action))
-        intervened = shift_l2 > self.intervention_eps
+        intervened = has_nonfinite or (shift_l2 > self.intervention_eps)
         self.total_steps += 1
         self.episode_steps += 1
         if intervened:
@@ -205,8 +214,8 @@ class SafetyShieldWrapper(gym.Wrapper, gym.utils.RecordConstructorArgs):
         self._ph_ewma = 0.35 * float(obs[ph_idx]) + 0.65 * self._ph_ewma
 
         # Preserve true pre-shield policy action in info["raw_action"] (SPEC.md contract)
-        info["raw_action"] = raw_action.copy()
-        info["raw_policy_action"] = raw_action.copy()
+        info["raw_action"] = raw_in.copy() if has_nonfinite else raw_action.copy()
+        info["raw_policy_action"] = info["raw_action"].copy()
         info["shielded_action"] = safe_action.copy()
         info["shield_intervened"] = bool(intervened)
         info["shield_shift_l2"] = shift_l2

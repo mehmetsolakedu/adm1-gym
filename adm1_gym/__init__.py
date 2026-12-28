@@ -21,7 +21,7 @@ from adm1_gym.envs import (
 )
 from adm1_gym.model import ADM1Params, ADM1Solver, default_component_atol
 
-__version__ = "0.3.0"
+__version__ = "0.3.1"
 
 
 def register_envs() -> None:

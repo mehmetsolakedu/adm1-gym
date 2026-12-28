@@ -63,8 +63,22 @@ def test_solver_explicitly_reports_failures_without_masking() -> None:
     assert not res_nan.success
     res_neg = solver.step(BSM2_INITIAL_STATE, 0.25, -10.0, BSM2_INFLUENT)
     assert not res_neg.success
-    assert solver.total_failures == 2
+    res_neg_dt = solver.step(BSM2_INITIAL_STATE, -0.25, 170.0, BSM2_INFLUENT)
+    assert not res_neg_dt.success and res_neg_dt.error_code == -12
+    res_nan_dt = solver.step(BSM2_INITIAL_STATE, float("nan"), 170.0, BSM2_INFLUENT)
+    assert not res_nan_dt.success and res_nan_dt.error_code == -12
+    assert solver.total_failures == 4
     assert solver.failure_rate == pytest.approx(1.0)
+
+    # Zero dt succeeds cleanly without stepping; boolean/non-positive solver args fail fast
+    res_zero = solver.step(BSM2_INITIAL_STATE, 0.0, 170.0, BSM2_INFLUENT)
+    assert res_zero.success and res_zero.nsteps == 0
+    with pytest.raises(ValueError):
+        ADM1Solver(atol=True)  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        ADM1Solver(rtol=True)  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        ADM1Solver(max_steps=0)
 
 
 def test_component_vector_atol_prevents_coarse_rtol_failure_and_validates_inputs() -> None:

@@ -364,7 +364,7 @@ def save_plot(traces: dict[str, dict[str, Any]], out_path: Path) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="ADM1-Gym v0.3.0 reproducible quickstart demo")
+    parser = argparse.ArgumentParser(description="ADM1-Gym reproducible quickstart demo")
     parser.add_argument("--seed", type=int, default=int(EVAL_OOD_V15_FINAL_SEEDS[0]), help="OOD episode seed")
     parser.add_argument("--plot", type=Path, default=Path("quickstart_olr_shock.png"), help="Output figure path")
     parser.add_argument("--no-plot", action="store_true", help="Skip matplotlib figure generation")
@@ -382,7 +382,7 @@ def main() -> None:
     codig_seed = int(EVAL_OOD_V15_FINAL_SEEDS[1])
     codig = verify_codigestion_mpc_fix(codig_seed)
 
-    print("=== ADM1-Gym v0.3.0 Quickstart Verification ===")
+    print(f"=== ADM1-Gym v{adm1_gym.__version__} Quickstart Verification ===")
     print(
         f"BSM2 38-target max |err| = {phys['max_bsm2_abs_err']:.2e}, "
         f"pH = {phys['steady_pH']:.4f}, inst. COD rel err = {phys['inst_cod_rel_err']:.2e}"

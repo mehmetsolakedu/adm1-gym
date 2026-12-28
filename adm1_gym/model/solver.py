@@ -79,8 +79,12 @@ class ADM1Solver:
             raise ValueError(f"Unknown backend {backend!r}; expected one of {VALID_BACKENDS}")
         if atol_mode not in ("scalar", "component"):
             raise ValueError(f"Unknown atol_mode {atol_mode!r}; expected 'scalar' or 'component'")
-        if not (np.isfinite(rtol) and float(rtol) > 0.0):
+        if isinstance(rtol, bool) or not (np.isfinite(rtol) and float(rtol) > 0.0):
             raise ValueError(f"rtol must be finite and > 0, got {rtol!r}")
+        if isinstance(max_steps, bool) or int(max_steps) < 1:
+            raise ValueError(f"max_steps must be an integer >= 1, got {max_steps!r}")
+        if isinstance(atol, bool):
+            raise ValueError(f"atol cannot be a boolean, got {atol!r}")
 
         self.params = params
         self.params_arr = params.to_array()
@@ -142,9 +146,14 @@ class ADM1Solver:
         if y0_arr.shape != (N_STATES,) or inf_arr.shape != (N_INFLUENT,):
             self.total_failures += 1
             return StepResult(y0_arr.copy(), False, 0, 0, 0.0, -10, "Invalid state/influent shape")
+        if not (np.isfinite(dt) and float(dt) >= 0.0):
+            self.total_failures += 1
+            return StepResult(y0_arr.copy(), False, 0, 0, 0.0, -12, "Non-finite or negative dt")
         if not (np.all(np.isfinite(y0_arr)) and np.all(np.isfinite(inf_arr)) and np.isfinite(q_in) and q_in >= 0.0):
             self.total_failures += 1
             return StepResult(y0_arr.copy(), False, 0, 0, 0.0, -11, "Non-finite input or negative flow")
+        if float(dt) == 0.0:
+            return StepResult(np.maximum(y0_arr.copy(), 0.0), True, 0, 0, 0.0, 0, "")
 
         t0 = time.perf_counter()
         if self.backend == "numba_sdirk4":
@@ -199,8 +208,9 @@ class ADM1Solver:
             y_out = sol.y[:, -1] if sol.y.size > 0 else y0_arr.copy()
             valid = (
                 bool(sol.success)
-                and bool(np.all(np.isfinite(y_out)))
-                and bool(np.all(y_out >= self._neg_floor_vec))
+                and (sol.y.size > 0)
+                and bool(np.all(np.isfinite(sol.y)))
+                and bool(np.all(sol.y >= self._neg_floor_vec[:, None]))
             )
             if not valid:
                 self.total_failures += 1

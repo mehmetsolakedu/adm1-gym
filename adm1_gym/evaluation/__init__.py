@@ -1,4 +1,12 @@
-"""Validation and benchmark metric utilities."""
+"""Validation and benchmark metric utilities.
+
+Pandas-dependent validation runners in ``adm1_gym.evaluation.validation`` are imported
+lazily so lightweight ``pip install -e .`` installations work without ``.[dev]``.
+"""
+
+from __future__ import annotations
+
+from typing import Any
 
 from adm1_gym.evaluation.conservation_addendum import (
     carbon_weights,
@@ -18,12 +26,6 @@ from adm1_gym.evaluation.metrics import (
     is_safe_exact_int,
     summarize_episode_infos,
     two_way_crossed_bootstrap,
-)
-from adm1_gym.evaluation.validation import (
-    run_full_validation,
-    validate_bsm2_steady_state,
-    validate_dynamic_cod_and_backends,
-    validate_stiff_stress_suite,
 )
 
 __all__ = [
@@ -47,3 +49,20 @@ __all__ = [
     "validate_dynamic_cod_and_backends",
     "validate_stiff_stress_suite",
 ]
+
+_LAZY_EXPORTS: dict[str, tuple[str, str]] = {
+    "run_full_validation": ("adm1_gym.evaluation.validation", "run_full_validation"),
+    "validate_bsm2_steady_state": ("adm1_gym.evaluation.validation", "validate_bsm2_steady_state"),
+    "validate_dynamic_cod_and_backends": ("adm1_gym.evaluation.validation", "validate_dynamic_cod_and_backends"),
+    "validate_stiff_stress_suite": ("adm1_gym.evaluation.validation", "validate_stiff_stress_suite"),
+}
+
+
+def __getattr__(name: str) -> Any:
+    if name in _LAZY_EXPORTS:
+        mod_name, attr = _LAZY_EXPORTS[name]
+        import importlib
+
+        mod = importlib.import_module(mod_name)
+        return getattr(mod, attr)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

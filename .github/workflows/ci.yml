@@ -7,6 +7,29 @@ on:
     branches: [main]
 
 jobs:
+  core-install:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install core package only (no [rl] or [dev])
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Verify core quickstart and conservation without optional deps
+        run: |
+          python examples/softwarex_quickstart.py --no-plot
+          python -c "from adm1_gym.evaluation import summarize_episode_infos, run_two_endpoint_mass_balance_refinement; rows = run_two_endpoint_mass_balance_refinement((5,)); assert max(r['max_inst_cod_rel_err'] for r in rows) < 1e-14"
+          python -c "import gymnasium as gym, adm1_gym; e = gym.make('ADM1-OLRShock-v0', atol_mode='component'); obs, _ = e.reset(seed=0); assert e.unwrapped.solver.atol_mode == 'component'"
+
   test:
     runs-on: ubuntu-latest
     strategy:

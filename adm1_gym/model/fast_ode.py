@@ -492,7 +492,9 @@ def integrate_sdirk4_vec(
     """
     n = 35
     y = y0.copy()
-    if t_span <= 0.0:
+    if math.isnan(t_span) or math.isinf(t_span) or t_span < 0.0:
+        return y, -1, 0, 0
+    if t_span == 0.0:
         return y, 0, 0, 0
 
     # Hairer & Wanner (1996) Vol II, p. 100 exact rational 5-stage L-stable SDIRK4(3)
