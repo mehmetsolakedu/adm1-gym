@@ -54,7 +54,7 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://mehmetsolak.cc/projeler/adm1-gym.html"
+Homepage = "https://mehmetsolak.cc/adm1-gym/"
 Documentation = "https://mehmetsolak.cc/projeler/adm1-gym.html"
 Repository = "https://github.com/mehmetsolakedu/adm1-gym"
 Issues = "https://github.com/mehmetsolakedu/adm1-gym/issues"

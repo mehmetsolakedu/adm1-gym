@@ -2,7 +2,8 @@
 
 **ADM1-Gym** (`v0.3.0`) is an open-source, Farama `Gymnasium`-compatible stiff-ODE simulator and safe process-control environment suite built on the IWA Anaerobic Digestion Model No. 1 (Rosen & Jeppsson, 2006 BSM2-ADM1 35-ODE formulation).
 
-- **Documentation & Interactive Benchmark Explorer:** <https://mehmetsolak.cc/projeler/adm1-gym.html>
+- **Live In-Browser 35-ODE Simulator (ADM1-Gym Studio):** <https://mehmetsolak.cc/adm1-gym/>
+- **Documentation & Overview:** <https://mehmetsolak.cc/projeler/adm1-gym.html>
 - **Source & Releases:** <https://github.com/mehmetsolakedu/adm1-gym>
 - **Zenodo Archive:** <https://doi.org/10.5281/zenodo.25526397>
 
