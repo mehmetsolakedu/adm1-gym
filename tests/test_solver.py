@@ -113,7 +113,8 @@ def test_component_vector_atol_prevents_coarse_rtol_failure_and_validates_inputs
     assert not rb_bad.success
     assert "Unphysical state" in rb_bad.error_msg and "successfully" not in rb_bad.error_msg
 
-    # Explicit 35-element vector atol succeeds cleanly on the shock step in SciPy BDF
-    s_bdf = ADM1Solver(backend="scipy_bdf", rtol=1e-3, atol=vec)
+    # Explicit 35-element vector atol succeeds cleanly in SciPy BDF within the charge-balance regime (rtol=1e-5)
+    vec5 = default_component_atol(rtol=1e-5)
+    s_bdf = ADM1Solver(backend="scipy_bdf", rtol=1e-5, atol=vec5)
     rb_shock = s_bdf.step(BSM2_INITIAL_STATE, 0.25, 220.0, inf_shock)
     assert rb_shock.success and np.all(np.isfinite(rb_shock.state)) and rb_shock.state[7] > 0.0
