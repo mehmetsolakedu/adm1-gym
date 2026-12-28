@@ -8,6 +8,9 @@
      normalized action space via L-BFGS-B.
    - `v0.2.0` (`P02` fix): activates the online-adapted `_ch4_yield_hat` estimator in
      `CoDigestionAmmonia-v0` (configurable via `use_yield_adaptation=True|False` for ablation).
+   - `v0.3.0` fix: anchors predicted surrogate `pH` in `CoDigestionAmmonia-v0` to measured
+     `obs[3]` via a clipped horizon bias (`anchor_ph=True` by default; `anchor_ph=False`
+     reproduces `v0.2.0` behavior for ablation).
 
 2. NMPCOracleController ("NMPC-Oracle"):
    - Explicitly labeled **privileged finite-horizon NMPC reference** (not an absolute
@@ -30,7 +33,7 @@ from adm1_gym.controllers.pi import BaseController
 from adm1_gym.envs.base import BaseADM1Env, CH4_KWH_ELEC_PER_NM3
 from adm1_gym.envs.public_spec import PlantPublicSpec
 from adm1_gym.model import compute_observables
-from adm1_gym.model.fast_ode import integrate_sdirk4
+from adm1_gym.model.fast_ode import integrate_sdirk4_vec
 
 
 class RealisticMPCController(BaseController):
@@ -45,6 +48,7 @@ class RealisticMPCController(BaseController):
         horizon: int = 6,
         dt: float = 0.25,
         use_yield_adaptation: bool = True,
+        anchor_ph: bool = True,
     ) -> None:
         self.scenario = scenario.removeprefix("ADM1-")
         if horizon < 1 or horizon > 12:
@@ -52,6 +56,7 @@ class RealisticMPCController(BaseController):
         self.horizon = int(horizon)
         self.dt = float(dt)
         self.use_yield_adaptation = bool(use_yield_adaptation)
+        self.anchor_ph = bool(anchor_ph)
         self._vfa_hat: float = 0.24
         self._ch4_yield_hat: float = 11.5
         self._alk_hat: float = 0.14
@@ -224,6 +229,11 @@ class RealisticMPCController(BaseController):
                 else 1.0
             )
 
+            # v0.3.0 fix: anchor surrogate pH to measured obs[3] at k=0 to prevent bias-induced acidification
+            frac_a_obs = q_a_obs / max(q_a_obs + q_b_obs, 1.0)
+            pH_model_0 = 7.40 + 0.45 * (frac_a_obs - 0.45) - 0.35 * max(0.0, vfa - 0.40)
+            pH_bias = float(np.clip(pH - pH_model_0, -1.5, 1.5)) if self.anchor_ph else 0.0
+
             for k in range(self.horizon):
                 b_idx = min(n_blocks - 1, k // 2)
                 u_tgt = spec.action_to_physical(a_seq[b_idx])
@@ -236,7 +246,7 @@ class RealisticMPCController(BaseController):
 
                 tan_in_eff = 0.38 * frac_a + 0.025 * frac_b
                 tan = max(0.01, tan + dt * D * (tan_in_eff - tan))
-                pH = float(np.clip(7.40 + 0.45 * (frac_a - 0.45) - 0.35 * max(0.0, vfa - 0.40), 4.8, 8.2))
+                pH = float(np.clip(7.40 + 0.45 * (frac_a - 0.45) - 0.35 * max(0.0, vfa - 0.40) + pH_bias, 4.8, 8.2))
                 sh = 10.0 ** (-pH)
                 nh3 = tan * ka_in / (ka_in + sh)
 
@@ -400,8 +410,16 @@ class NMPCOracleController(BaseController):
             u = np.clip(u_prev + np.clip(u_tgt - u_prev, -base.u_max_ramp, base.u_max_ramp), base.u_low, base.u_high)
             q_in, inf = base._build_influent_and_flow(u, k)
 
-            y_nxt, status, _, _ = integrate_sdirk4(
-                y, self.dt, q_in, inf, p_arr, 1e-6, 1e-8, self.max_solver_steps, 0.0
+            y_nxt, status, _, _ = integrate_sdirk4_vec(
+                y,
+                self.dt,
+                q_in,
+                inf,
+                p_arr,
+                base.solver.rtol,
+                base.solver.atol_vec,
+                self.max_solver_steps,
+                0.0,
             )
             if status != 0 or not np.all(np.isfinite(y_nxt)):
                 return 1.0e5

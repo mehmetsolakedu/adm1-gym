@@ -1,17 +1,21 @@
 # ADM1-Gym
 
-**ADM1-Gym** (`v0.2.0`) is an open-source, Farama `Gymnasium`-compatible reinforcement learning (RL) and safe process-control benchmark suite built on a validated dynamic implementation of the IWA Anaerobic Digestion Model No. 1 (Rosen & Jeppsson, 2006 BSM2-ADM1 35-ODE formulation).
+**ADM1-Gym** (`v0.3.0`) is an open-source, Farama `Gymnasium`-compatible stiff-ODE simulator and safe process-control environment suite built on the IWA Anaerobic Digestion Model No. 1 (Rosen & Jeppsson, 2006 BSM2-ADM1 35-ODE formulation).
+
+- **Documentation & Interactive Benchmark Explorer:** <https://mehmetsolak.cc/projeler/adm1-gym.html>
+- **Source & Releases:** <https://github.com/mehmetsolakedu/adm1-gym>
+- **Zenodo Archive:** <https://doi.org/10.5281/zenodo.25526397>
 
 ## Key Features
 
-- **Validated, Accelerated BSM2-ADM1 Engine:** Full 35-state mesophilic ODE formulation matching the BSM2 steady-state benchmark across all 38 reported states (35 ODE states plus algebraic $S_{\mathrm{H}^+}$, $S_{\mathrm{co2}}$, and $S_{\mathrm{nh4}^+}$) to **$7.64 \times 10^{-7}$** maximum absolute deviation, with two-endpoint instantaneous stoichiometric COD, carbon, and nitrogen balance residuals below **$8.81 \times 10^{-16}$** (evaluated via `adm1_rhs_numpy` on SDIRK-integrated states). Bundles pure Python/SciPy reference backends (`scipy_radau`, `scipy_bdf`, `scipy_lsoda`) and a Numba-compiled L-stable Hairer–Wanner 5-stage `SDIRK4(3)` solver (`numba_sdirk4`) running **$8.91\times$ faster than SciPy `BDF`** with explicit `solver_failure_rate` accounting (**`0 / 6,333,672`** evaluated v0.2.0 transitions failed).
-- **API-Enforced Controller Input Isolation (`v0.2.0`):** `BaseADM1Env.public_spec()` exports an immutable `PlantPublicSpec` dataclass (`act(obs, spec)` contract; realistic controllers raise `TypeError` on `Env` inputs), while `StrictObsOnlyWrapper` strips privileged physical keys (`oracle_state`, `pH`, `vfa_tot`, `s_nh3`, `methane_nm3_d`, `biogas_nm3_d`) from `info` dictionaries. Privileged `NMPC-Oracle` routes strictly through `act_privileged(obs, env)`.
-- **4 Standardized Benchmark Scenarios (`SplitSpec` Registry):** Hierarchical `SeedSequence`-isolated `train` (`split_id=1`), `eval_id` (`split_id=2`, 10 episodes), archival `eval_ood` (`split_id=3`, 10 episodes), and dedicated held-out `eval_ood_v15_final` (`split_id=4`, 30 episodes):
-  1. `ADM1-OLRShock-v0`: Acidic organic loading rate (OLR) surges and acidification arrest.
-  2. `ADM1-FlexBiogas-v0`: Demand-driven flexible biogas CHP dispatch under 24 h electricity-price previews, gasholder SOC bounds, and an exact 240-step `HiGHS` fixed-feed LP reference.
+- **Compiled Stiff-ODE Engine (`adm1_gym.model`):** Full 35-state mesophilic BSM2-ADM1 ODE system matching all 38 published BSM2 steady-state targets (35 ODE states plus algebraic $S_{\mathrm{H}^+}$, $S_{\mathrm{co2}}$, and $S_{\mathrm{nh4}^+}$) to $7.64 \times 10^{-7}$ max absolute deviation and two-endpoint instantaneous stoichiometric COD, C, and N conservation residuals $< 10^{-15}$. Includes a Numba-compiled 5-stage Hairer–Wanner L-stable `SDIRK4(3)` solver (`numba_sdirk4`) alongside SciPy `BDF`, `Radau`, and `LSODA` backends, explicit solver failure accounting (`total_failures`, `failure_rate`), and component-scaled vector absolute tolerances (`atol_mode="component"` / `default_component_atol`) to prevent coarse-tolerance excursions across the dissolved-hydrogen Monod pole ($K_{S,\mathrm{h2}} = 7 \times 10^{-6}\,\mathrm{kg\,COD/m}^3$).
+- **API-Enforced Observation Isolation (`adm1_gym.envs`):** `BaseADM1Env.public_spec()` exports an immutable `PlantPublicSpec` dataclass (`act(obs, spec)` contract; realistic controllers raise `TypeError` if passed an `Env`), while `StrictObsOnlyWrapper` strips privileged physical state keys from `info` dictionaries. `SafetyShieldWrapper` separates raw policy actions from executed shielded actions for transparent attribution.
+- **Four Standardized Gymnasium Control Scenarios (`SplitSpec` Registry):** Deterministic `SeedSequence`-isolated `train`, `eval_id`, `eval_ood`, and `eval_ood_v15_final` splits:
+  1. `ADM1-OLRShock-v0`: Acidic organic loading rate (OLR) surges and acidification control.
+  2. `ADM1-FlexBiogas-v0`: Demand-driven flexible biogas CHP dispatch under 24 h electricity-price previews and gasholder state-of-charge bounds.
   3. `ADM1-CoDigestionAmmonia-v0`: Two-stream N-rich vs. C-rich co-digestion ratio control balancing free-ammonia ($\mathrm{NH}_3$) inhibition and VFA souring.
-  4. `ADM1-DelayedVFA-v0`: Partial observability with delayed laboratory VFA assays (24–48 h ID, 48–60 h OOD), supporting causal `FrameStackWrapper` and `RecurrentPPO` (LSTM) memory ablations.
-- **Multi-Budget Benchmark & Safety Attribution:** Compares `PI`, yield-adaptive `MPC (P02)`, `PPO`, `SAC`, `PPO-Lag`, truncation-cost-decoupled `PPO-Lag-FixCost`, shielded `SAC-Shield` (+ unshielded `SAC-Shield-Raw`), `FrameStack` / `RecurrentPPO`, and $2 \times 2$ terminal-corrected `NMPC-Oracle (P03)` across 378 jobs, 10 RL seeds, and matched 48k / ~200k budgets using exact integer safety ($100\sum V_i \le 2\sum N_i$), Rockafellar–Uryasev expected shortfall ($\mathrm{ES}_{05}/\mathrm{ES}_{95}$), and two-way crossed-cluster bootstrap marginal 95% confidence intervals with Holm–Bonferroni-adjusted pairwise $p$-values.
+  4. `ADM1-DelayedVFA-v0`: Partial observability with sparse, delayed laboratory VFA assays and `FrameStackWrapper` support.
+- **Built-in Classical & Safe-RL Baselines (`adm1_gym.controllers`):** `PI`, online-adapted reduced-order `MPC` (with measured-pH anchoring in `v0.3.0`), privileged finite-horizon `NMPC-Oracle` (`act_privileged(obs, env)`), custom `PPO-Lag`, and `Stable-Baselines3` (`PPO`, `SAC`, `RecurrentPPO`) integrations.
 
 ## Installation
 
@@ -20,39 +24,52 @@ git clone https://github.com/mehmetsolakedu/adm1-gym.git
 cd adm1-gym
 pip install -e .            # Core ADM1 solver, Gymnasium environments, PI & MPC
 pip install -e ".[rl]"      # Adds Stable-Baselines3, sb3-contrib, and PyTorch
-pip install -e ".[rl,dev]"  # Adds pandas (needed by adm1_gym.evaluation), pytest, matplotlib, seaborn
+pip install -e ".[rl,dev]"  # Adds pytest, pandas, matplotlib, and seaborn
 ```
 
 ## Quickstart
 
+Run the self-contained quickstart verification and figure demo (requires `pip install -e ".[dev]"` for `--plot`):
+
+```bash
+python examples/softwarex_quickstart.py --no-plot
+python examples/softwarex_quickstart.py --plot quickstart_olr_shock.png
+python examples/softwarex_quickstart.py --no-plot --full-codig  # +30-seed CoDigestion check & COD/C/N balance
+```
+
+Minimal Python API example:
+
 ```python
 import gymnasium as gym
 import adm1_gym
-from adm1_gym import SafetyShieldWrapper, StrictObsOnlyWrapper, EVAL_OOD_V15_FINAL_SEEDS
+from adm1_gym import EVAL_OOD_V15_FINAL_SEEDS, SafetyShieldWrapper, StrictObsOnlyWrapper
+from adm1_gym.controllers import RealisticMPCController
 
-base_env = gym.make("ADM1-DelayedVFA-v0", split="eval_ood_v15_final").unwrapped
-spec = base_env.public_spec()  # immutable PlantPublicSpec
-env = StrictObsOnlyWrapper(SafetyShieldWrapper(base_env))
+raw_env = gym.make("ADM1-OLRShock-v0", split="eval_ood_v15_final").unwrapped
+spec = raw_env.public_spec()  # immutable PlantPublicSpec
+env = StrictObsOnlyWrapper(SafetyShieldWrapper(raw_env))
+ctrl = RealisticMPCController("OLRShock-v0")
+
 obs, info = env.reset(seed=EVAL_OOD_V15_FINAL_SEEDS[0])
-
+ctrl.reset()
 for _ in range(240):
-    action = env.action_space.sample()
+    action = ctrl.act(obs, spec)
     obs, reward, terminated, truncated, info = env.step(action)
     if terminated or truncated:
         break
 ```
 
-## Reproducing Validation, Benchmarks, and Summary Tables
+## Running Tests
 
 ```bash
-pytest                                                                        # Run all 38 unit, isolation & Gymnasium check_env tests
-python scripts/run_validation.py                                              # BSM2 steady-state, COD balance, solver speed & stress tests
-python scripts/run_benchmarks_v1_5.py --experiment ALL --num-shards 8 --shard-index 0 --run-p09  # Shard 0 (+ auto LP replay & P09 conservation); repeat --shard-index 1..7
-python scripts/analyze_results_v1_5.py                                        # Summary tables, ES05/ES95 & exact crossed-bootstrap inference
-python scripts/build_ems_v1_5_assets.py                                       # LaTeX tables 3--9, printed Figs. 3/4/6/7 & strict-JSON verified facts
+pytest
 ```
 
-Archived v0.2.0 benchmark outputs reside in [`results_v1_5/`](results_v1_5/). Environment IDs (`-v0`), 35-ODE physics (`adm1_gym/model/`), and fixed evaluation seed ranges remain immutable across `v0.x` releases.
+## Changelog (`v0.3.0`)
+
+- Added component-scaled vector `atol` support (`atol_mode="component"`, explicit 35-element `atol` arrays, and `default_component_atol()`) across `numba_sdirk4` and SciPy backends.
+- Fixed unanchored surrogate pH prediction in `RealisticMPCController` on `CoDigestionAmmonia-v0` (`anchor_ph=True` by default, preserving `anchor_ph=False` for backward ablation).
+- Added `examples/softwarex_quickstart.py` and GitHub Actions CI (`.github/workflows/ci.yml`).
 
 ## License & Citation
 
@@ -61,9 +78,10 @@ Released under the [MIT License](LICENSE).
 ```bibtex
 @misc{solak2026adm1gym,
   author       = {Solak, Mehmet},
-  title        = {{ADM1-Gym}: An Open-Source {Gymnasium} Benchmark Suite for Reinforcement Learning and Safe Process Control of Anaerobic Digestion},
+  title        = {{ADM1-Gym}: An Open-Source Compiled Stiff-ODE Simulator and {Gymnasium} Benchmark for Anaerobic Digestion Control},
   year         = {2026},
-  version      = {0.2.0},
+  version      = {0.3.0},
+  doi          = {10.5281/zenodo.25526397},
   url          = {https://github.com/mehmetsolakedu/adm1-gym}
 }
 ```

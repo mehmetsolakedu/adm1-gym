@@ -19,9 +19,9 @@ from adm1_gym.envs import (
     SplitSpec,
     StrictObsOnlyWrapper,
 )
-from adm1_gym.model import ADM1Params, ADM1Solver
+from adm1_gym.model import ADM1Params, ADM1Solver, default_component_atol
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 
 def register_envs() -> None:
@@ -52,5 +52,6 @@ __all__ = [
     "SplitSpec",
     "StrictObsOnlyWrapper",
     "__version__",
+    "default_component_atol",
     "register_envs",
 ]

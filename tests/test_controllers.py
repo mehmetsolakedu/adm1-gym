@@ -84,3 +84,19 @@ def test_sb3_ppo_and_sac_train_smoke() -> None:
         rows, _ = evaluate_controller("ADM1-OLRShock-v0", ctrl, "eval_id", (EVAL_ID_SEEDS[0],))
         assert rows[0]["solver_failure_rate_pct"] == 0.0
 
+
+def test_codigestion_mpc_ph_anchoring_reduces_ood_acidification() -> None:
+    from adm1_gym import EVAL_OOD_V15_FINAL_SEEDS
+    from adm1_gym.controllers import RealisticMPCController
+
+    env_id = "ADM1-CoDigestionAmmonia-v0"
+    seed = (EVAL_OOD_V15_FINAL_SEEDS[1],)
+    mpc_fixed = RealisticMPCController("CoDigestionAmmonia-v0", anchor_ph=True)
+    mpc_legacy = RealisticMPCController("CoDigestionAmmonia-v0", anchor_ph=False)
+
+    rows_fixed, _ = evaluate_controller(env_id, mpc_fixed, "eval_ood_v15_final", seed)
+    rows_legacy, _ = evaluate_controller(env_id, mpc_legacy, "eval_ood_v15_final", seed)
+    assert rows_fixed[0]["violation_rate_pct"] == 0.0
+    assert rows_fixed[0]["min_pH"] >= 6.7
+    assert rows_fixed[0]["violation_rate_pct"] < rows_legacy[0]["violation_rate_pct"]
+

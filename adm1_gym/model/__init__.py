@@ -13,11 +13,12 @@ from adm1_gym.model.params import (
     STATE_NAMES,
 )
 from adm1_gym.model.adm1_ode import adm1_rhs_numpy, compute_cod_balance, compute_observables, compute_sh_plus
-from adm1_gym.model.solver import ADM1Solver, BackendName, StepResult
+from adm1_gym.model.solver import ADM1Solver, AtolMode, BackendName, StepResult, default_component_atol
 
 __all__ = [
     "ADM1Params",
     "ADM1Solver",
+    "AtolMode",
     "BackendName",
     "BSM2_INFLUENT",
     "BSM2_INITIAL_STATE",
@@ -33,4 +34,5 @@ __all__ = [
     "compute_cod_balance",
     "compute_observables",
     "compute_sh_plus",
+    "default_component_atol",
 ]

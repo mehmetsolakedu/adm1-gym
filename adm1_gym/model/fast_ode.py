@@ -468,18 +468,19 @@ def _compute_jacobian(
 
 
 @njit(cache=True, fastmath=False)
-def integrate_sdirk4(
+def integrate_sdirk4_vec(
     y0: np.ndarray,
     t_span: float,
     q_in: float,
     influent: np.ndarray,
     p: np.ndarray,
-    rtol: float = 1.0e-6,
-    atol: float = 1.0e-8,
+    rtol: float,
+    atol_vec: np.ndarray,
     max_steps: int = 2000,
     h_init: float = 0.0,
 ) -> tuple[np.ndarray, int, int, int]:
-    """Integrate 35-state BSM2-ADM1 from t=0 to t=t_span using Hairer-Wanner SDIRK4(3).
+    """Integrate 35-state BSM2-ADM1 from t=0 to t=t_span using Hairer-Wanner SDIRK4(3)
+    with per-component absolute tolerances ``atol_vec`` (shape ``(35,)``).
 
     Returns:
         (y_out, status, nfev, nsteps)
@@ -559,7 +560,10 @@ def integrate_sdirk4(
     h_lu = -1.0
     newton_tol = max(1.0e-2, min(0.1, rtol ** 0.25)) * 0.1
     max_newton = 7
-    neg_floor = -max(1.0e-6, 100.0 * atol)
+    neg_floor = np.empty(n, dtype=np.float64)
+    for i in range(n):
+        nf = 100.0 * atol_vec[i]
+        neg_floor[i] = -nf if nf > 1.0e-6 else -1.0e-6
 
     while t < t_span - 1.0e-13:
         if nsteps >= max_steps:
@@ -647,7 +651,7 @@ def integrate_sdirk4(
                 sq = 0.0
                 for i in range(n):
                     z[i] += dz[i]
-                    sc = atol + rtol * max(abs(y[i]), abs(base[i] + z[i]))
+                    sc = atol_vec[i] + rtol * max(abs(y[i]), abs(base[i] + z[i]))
                     r = dz[i] / sc
                     sq += r * r
                 norm = math.sqrt(sq / n)
@@ -690,7 +694,7 @@ def integrate_sdirk4(
         for i in range(n):
             val = base[i] + z[i]
             y_new[i] = val
-            if math.isnan(val) or math.isinf(val) or val < neg_floor:
+            if math.isnan(val) or math.isinf(val) or val < neg_floor[i]:
                 bad_state = True
                 break
             err_raw[i] = h * (e1 * K[0, i] + e2 * K[1, i] + e3 * K[2, i] + e4 * K[3, i] + e5 * K[4, i])
@@ -705,7 +709,7 @@ def integrate_sdirk4(
         _lu_solve(W, piv, err_raw, err_filt)
         err_sq = 0.0
         for i in range(n):
-            sc = atol + rtol * max(abs(y[i]), abs(y_new[i]))
+            sc = atol_vec[i] + rtol * max(abs(y[i]), abs(y_new[i]))
             r = err_filt[i] / sc
             err_sq += r * r
 
@@ -747,3 +751,22 @@ def integrate_sdirk4(
             lu_fresh = False
 
     return y, 0, nfev, nsteps
+
+
+@njit(cache=True, fastmath=False)
+def integrate_sdirk4(
+    y0: np.ndarray,
+    t_span: float,
+    q_in: float,
+    influent: np.ndarray,
+    p: np.ndarray,
+    rtol: float = 1.0e-6,
+    atol: float = 1.0e-8,
+    max_steps: int = 2000,
+    h_init: float = 0.0,
+) -> tuple[np.ndarray, int, int, int]:
+    """Scalar-``atol`` wrapper around :func:`integrate_sdirk4_vec` (backward-compatible API)."""
+    atol_vec = np.empty(35, dtype=np.float64)
+    for i in range(35):
+        atol_vec[i] = atol
+    return integrate_sdirk4_vec(y0, t_span, q_in, influent, p, rtol, atol_vec, max_steps, h_init)

@@ -16,6 +16,7 @@ from adm1_gym.model import (
     adm1_rhs_numpy,
     compute_cod_balance,
     compute_observables,
+    default_component_atol,
 )
 
 
@@ -28,6 +29,8 @@ def test_bsm2_steady_state_matches_published_reference() -> None:
         assert abs(res.state[i] - ref) < 1.0e-5, f"{name}: got {res.state[i]}, ref {ref}"
     obs = compute_observables(res.state)
     assert abs(obs["S_H_ion"] - BSM2_STEADY_STATE_REF["S_H_ion"]) < 1.0e-11
+    assert abs(obs["S_co2"] - BSM2_STEADY_STATE_REF["S_co2"]) < 1.0e-5
+    assert abs(obs["S_nh4_ion"] - BSM2_STEADY_STATE_REF["S_nh4_ion"]) < 1.0e-5
     assert abs(obs["pH"] - 7.4655) < 0.002
 
 
@@ -62,3 +65,55 @@ def test_solver_explicitly_reports_failures_without_masking() -> None:
     assert not res_neg.success
     assert solver.total_failures == 2
     assert solver.failure_rate == pytest.approx(1.0)
+
+
+def test_component_vector_atol_prevents_coarse_rtol_failure_and_validates_inputs() -> None:
+    # Input validation (fail-fast)
+    with pytest.raises(ValueError):
+        ADM1Solver(atol=np.ones(10))
+    with pytest.raises(ValueError):
+        ADM1Solver(atol=-1e-8)
+    with pytest.raises(ValueError):
+        ADM1Solver(atol_mode="invalid")  # type: ignore[arg-type]
+    with pytest.raises(ValueError):
+        ADM1Solver(atol=1e-5, atol_mode="component")
+
+    vec = default_component_atol(rtol=1e-3)
+    assert vec.shape == (35,)
+    assert np.all(vec > 0.0)
+    # Dissolved hydrogen S_h2 (index 7) stays strictly below -7e-6 Monod pole threshold
+    assert 100.0 * vec[7] < 1.0e-6
+
+    # Single-step shock at rtol=1e-4: scalar atol=1e-6 exceeds max_steps in SDIRK4, while component atol succeeds
+    inf_shock = BSM2_INFLUENT.copy()
+    inf_shock[0] += 15.0
+    inf_shock[13] += 40.0
+    inf_shock[24] = 0.020
+    inf_shock[25] = 0.045
+
+    s_sdirk_c4 = ADM1Solver(backend="numba_sdirk4", rtol=1e-4, atol_mode="component")
+    r4 = s_sdirk_c4.step(BSM2_INITIAL_STATE, 0.25, 220.0, inf_shock)
+    assert r4.success and np.all(np.isfinite(r4.state)) and r4.state[7] > 0.0
+
+    # Multi-step shock at rtol=1e-5 with component atol matches rtol=1e-8 reference closely
+    s_vec = ADM1Solver(backend="numba_sdirk4", rtol=1e-5, atol_mode="component")
+    s_ref = ADM1Solver(backend="numba_sdirk4", rtol=1e-8, atol_mode="component")
+    y_v, y_r = BSM2_INITIAL_STATE.copy(), BSM2_INITIAL_STATE.copy()
+    for _ in range(40):
+        rv = s_vec.step(y_v, 0.25, 220.0, inf_shock)
+        rr = s_ref.step(y_r, 0.25, 220.0, inf_shock)
+        assert rv.success and rr.success
+        y_v, y_r = rv.state, rr.state
+    assert abs(compute_observables(y_v)["pH"] - compute_observables(y_r)["pH"]) < 1.0e-3
+
+    # Scalar atol=1e-5 at rtol=1e-3 drives S_h2 negative while SciPy reports sol.success=True;
+    # ADM1Solver must reject it with an explicit unphysical-state error rather than sol.message
+    s_bdf_bad = ADM1Solver(backend="scipy_bdf", rtol=1e-3, atol=1e-5)
+    rb_bad = s_bdf_bad.step(BSM2_INITIAL_STATE, 0.25, BSM2_Q_IN, BSM2_INFLUENT)
+    assert not rb_bad.success
+    assert "Unphysical state" in rb_bad.error_msg and "successfully" not in rb_bad.error_msg
+
+    # Explicit 35-element vector atol succeeds cleanly on the shock step in SciPy BDF
+    s_bdf = ADM1Solver(backend="scipy_bdf", rtol=1e-3, atol=vec)
+    rb_shock = s_bdf.step(BSM2_INITIAL_STATE, 0.25, 220.0, inf_shock)
+    assert rb_shock.success and np.all(np.isfinite(rb_shock.state)) and rb_shock.state[7] > 0.0
