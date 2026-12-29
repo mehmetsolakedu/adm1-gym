@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use ADM1-Gym in your research, please cite this software."
-title: "ADM1-Gym: A compiled stiff-ODE simulator and observation-isolated Gymnasium environment suite for anaerobic digestion control"
+title: "ADM1-Gym: A compiled stiff-ODE simulator and safe reinforcement learning benchmark for anaerobic digestion"
 version: "0.3.1"
-date-released: "2026-12-28"
+date-released: "2026-12-29"
 license: MIT
 type: software
 authors:

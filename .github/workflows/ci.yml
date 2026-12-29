@@ -26,7 +26,7 @@ jobs:
 
       - name: Verify core quickstart and conservation without optional deps
         run: |
-          python examples/softwarex_quickstart.py --no-plot
+          python -m examples.quickstart --no-plot
           python -c "from adm1_gym.evaluation import summarize_episode_infos, run_two_endpoint_mass_balance_refinement; rows = run_two_endpoint_mass_balance_refinement((5,)); assert max(r['max_inst_cod_rel_err'] for r in rows) < 1e-14"
           python -c "import gymnasium as gym, adm1_gym; e = gym.make('ADM1-OLRShock-v0', atol_mode='component'); obs, _ = e.reset(seed=0); assert e.unwrapped.solver.atol_mode == 'component'"
 
@@ -55,8 +55,8 @@ jobs:
       - name: Run pytest suite
         run: pytest
 
-      - name: Run SoftwareX quickstart smoke test
+      - name: Run quickstart smoke test
         run: |
-          python examples/softwarex_quickstart.py --no-plot
-          python examples/softwarex_quickstart.py --plot /tmp/ci_quickstart.png
+          python -m examples.quickstart --no-plot
+          python -m examples.quickstart --plot /tmp/ci_quickstart.png
           test -s /tmp/ci_quickstart.png
